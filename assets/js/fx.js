@@ -57,8 +57,21 @@
       else p.setAttribute('data-hidden', '');
     });
     if (focus) t.focus();
-    if (window.innerWidth < 861) menu.scrollTo({ left: t.offsetLeft - (menu.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    if (phone()) {
+      menu.scrollTo({ left: t.offsetLeft - (menu.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      if (!fromSwipe) { var p = document.getElementById(t.getAttribute('aria-controls')); syncing = true; stage.scrollTo({ left: p.offsetLeft - stage.offsetLeft, behavior: 'smooth' }); setTimeout(function () { syncing = false; }, 600); }
+    }
   }
+  // Phones: panels sit side by side and swipe; the pill row follows the swipe.
+  var stage = px.querySelector('.px-stage'), syncing = false, fromSwipe = false, st;
+  function phone() { return window.matchMedia('(max-width: 860px)').matches; }
+  stage.addEventListener('scroll', function () {
+    if (!phone() || syncing) return;
+    clearTimeout(st); st = setTimeout(function () {
+      var i = Math.round(stage.scrollLeft / stage.clientWidth), t = tabs[Math.max(0, Math.min(tabs.length - 1, i))];
+      if (t.getAttribute('aria-selected') !== 'true') { fromSwipe = true; show(t); fromSwipe = false; }
+    }, 90);
+  }, { passive: true });
   menu.addEventListener('click', function (e) { var t = e.target.closest('[role=tab]'); if (t) show(t); });
   menu.addEventListener('keydown', function (e) {
     var i = tabs.indexOf(document.activeElement); if (i < 0) return;
@@ -102,4 +115,19 @@
   addEventListener('resize', layout);
   addEventListener('load', layout);
   layout();
+})();
+
+/* Phone carousels ([data-carousel]): swipe with snap, dots show position and are tappable. */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-carousel]'), function (c) {
+    var items = [].slice.call(c.children), dots = document.createElement('div');
+    dots.className = 'cdots'; dots.setAttribute('aria-hidden', 'true');
+    items.forEach(function (it, i) { var b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', function () { c.scrollTo({ left: it.offsetLeft - c.offsetLeft, behavior: 'smooth' }); }); dots.appendChild(b); });
+    c.parentNode.insertBefore(dots, c.nextSibling);
+    function mark() { var w = items[0].getBoundingClientRect().width || 1, gap = parseFloat(getComputedStyle(c).columnGap) || 0;
+      var i = Math.round(c.scrollLeft / (w + gap)); [].forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); }); }
+    c.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  });
 })();

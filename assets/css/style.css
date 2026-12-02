@@ -749,3 +749,22 @@ a.fl-wa:hover{background:#1b8f4e;color:#fff;transform:translateY(-2px)}
 }
 /* products page category bar: centred on wide screens, scrolls from the left edge when it overflows */
 .cat-nav .wrap{justify-content:safe center}
+
+/* ══ PHONE CAROUSELS ══ */
+.cdots{display:none}
+@media(max-width:860px){
+  /* Industries: one card + a peek of the next, swipe with snap */
+  .ind[data-carousel]{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:4px var(--pad) 8px}
+  .ind[data-carousel]::-webkit-scrollbar{display:none}
+  .ind[data-carousel]>.feat{flex:0 0 78%;scroll-snap-align:center;min-width:0}
+  .ind[data-carousel]>.feat:hover{transform:none}
+  .cdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+  .cdots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(31,35,40,.18);transition:width .25s,background .25s}
+  .cdots button.on{width:22px;background:var(--btn,#C45500)}
+  /* Products: panels side by side, swipe left/right; pills follow */
+  .px-on .px-stage{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:22px}
+  .px-on .px-stage::-webkit-scrollbar{display:none}
+  .px-on .px-panel,.px-on .px-panel[data-hidden]{grid-area:auto;flex:0 0 100%;scroll-snap-align:start;visibility:visible;opacity:1;pointer-events:auto}
+  .px-panel.px-in,.px-panel.px-in .px-media img,.px-panel.px-in .px-ph{animation:none}
+}
