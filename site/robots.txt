@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /lp/
+Sitemap: https://dev-bhavya.github.io/balajiudyog/sitemap.xml
