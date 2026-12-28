@@ -1,5 +1,5 @@
 /* ── Google Font ── */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght,SOFT@9..144,400..800,0..100&display=swap');
 
 :root{
   --k:#E67300;--kd:#C85F00;--kdd:#9E4A00;
@@ -768,3 +768,151 @@ a.fl-wa:hover{background:#1b8f4e;color:#fff;transform:translateY(-2px)}
   .px-on .px-panel,.px-on .px-panel[data-hidden]{grid-area:auto;flex:0 0 100%;scroll-snap-align:start;visibility:visible;opacity:1;pointer-events:auto}
   .px-panel.px-in,.px-panel.px-in .px-media img,.px-panel.px-in .px-ph{animation:none}
 }
+
+/* ══ THEME: Kesari background (option B, chosen 2026-12-28) ══
+   Light kesari page, deeper kesari alternate sections. Text and icon colours retuned so every
+   text colour passes WCAG AA (4.5:1) on both #F6D5AE and #EFC08A. */
+:root{
+  --page:#F6D5AE;--warm:#F9E0C2;
+  --ink:#2A1A10;            /* headings + body: warm near-black (12:1) */
+  --mut:#4A3B30;            /* paragraphs, captions: warm brown (≥6:1) */
+  --kd:#8A3A00;--kdd:#7A3000; /* small accent text and links: deep kesari (≥4.7:1) */
+  --line:rgba(122,48,0,.15);
+  --glass-bg:rgba(255,255,255,.78);--glass-border:rgba(255,255,255,.85);
+}
+body{background:var(--page)}
+body::before{background:radial-gradient(640px 480px at 85% 12%,rgba(255,255,255,.28),transparent 70%),radial-gradient(560px 460px at 5% 55%,rgba(255,240,220,.3),transparent 70%)}
+.hero::before{background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(255,255,255,.22) 0%,transparent 70%)}
+.fx-glow{background:radial-gradient(circle,rgba(255,255,255,.3) 0%,rgba(255,255,255,.1) 35%,transparent 65%)}
+.alt{background:linear-gradient(180deg,#EFC08A,#F3CC9E)!important;box-shadow:inset 0 1px 0 rgba(122,48,0,.18),inset 0 -1px 0 rgba(122,48,0,.18)}
+.ph-head{background:var(--warm);border-bottom-color:var(--line)}
+.cat-nav{background:rgba(246,213,174,.92);border-bottom-color:var(--line)}
+.cat-nav a:hover{background:rgba(255,255,255,.7)}
+/* headings: section underline in deep kesari instead of pale gold */
+.sec>.wrap>h2:first-child::after{background:linear-gradient(90deg,#A84800,#C45500)}
+.eyebrow,.px-cat,.cc-code,.qb-eye{color:var(--kd)}
+/* cards: crisper white so they read clearly on kesari */
+.feat,.alt .feat,.about-feat,.cc,.anc-c,.doc,.pd-box,.trust li,.steps li{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.9)}
+.px-panel{background:rgba(255,255,255,.86)}
+.qb-in{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,244,230,.7));border-color:rgba(122,48,0,.15)}
+.px-menu{border-left-color:rgba(122,48,0,.2)}
+.px-menu [role=tab]{color:var(--mut)}
+.flow li+li{border-left-color:rgba(122,48,0,.2)}
+.flow li+li::before{border-color:rgba(122,48,0,.2)}
+@media(max-width:860px){.flow li+li{border-top-color:rgba(122,48,0,.2)}}
+/* icons: saturated kesari on white chips, so they don't sink into the background */
+.fl-ic,.ind .feat svg{background:#fff;color:#C45500;box-shadow:0 2px 8px rgba(122,48,0,.08)}
+a.fl-wa{background:#fff;color:#1b8f4e}
+.feat svg,.about-feat svg,.trust svg,.doc svg,.pd-docs svg,.ticks svg,.px-uses svg,.qb-direct svg,.cc .bdg-brand svg{color:#C45500}
+.qb-steps b{background:#fff;color:#C45500}
+.cdots button{background:rgba(122,48,0,.25)}
+/* pills and chips that sat on the page background */
+.bdg{background:#f6ece0;color:var(--mut)}
+.bdg-brand{background:#fde3cc;color:var(--kdd)}
+
+/* ════════════════════════════════════════════════════════════════════════════════════════
+   THEME: B1 INCANDESCENT + DRAWN HERO (chosen 2026-12-28). Overrides the Kesari theme above.
+   Design history and how to change it: docs/HANDOFF.md.
+   ════════════════════════════════════════════════════════════════════════════════════════ */
+/* ══ TRIAL B · INCANDESCENT ══
+   Palette = the colours steel passes through as it heats:
+     ember #C2301A → orange-hot #F26A1B → saffron #FF9933 → yellow-hot #FFC53D → white-hot #FFF9F0
+   White-hot is the page. Cold steel (graphite) is the "off" state: navbar, strip, How to order, footer.
+   One signature: the heat line, a thin ember→yellow→white gradient used for rules and edges.
+   Headings get a display face (b1/b2 files) and the home page speaks in the family's voice. */
+:root{
+  --page:#FFF9F0;--warm:#FFF1DE;
+  --ink:#1A1411;--mut:#4D4642;
+  --k:#F26A1B;--kd:#B5370F;--kdd:#93290A;
+  --ember:#C2301A;--hot:#F26A1B;--sun:#FFC53D;--steel:#1C1F23;
+  --heat:linear-gradient(90deg,#C2301A 0%,#F26A1B 30%,#FF9933 55%,#FFC53D 78%,#FFF3D6 100%);
+  --line:rgba(26,20,17,.1);
+  --glass-bg:rgba(255,255,255,.9);--glass-border:rgba(26,20,17,.07);
+  --btn:#FF9A26;--btn-h:#FFAE3D;--btn-a:#F07C00;--nav:#1C1F23;
+}
+body{background:var(--page)}
+body::before{background:none}
+/* the furnace is the light source: a white-hot bloom behind the pour photo */
+.hero::before{background:radial-gradient(ellipse 44% 64% at 76% 50%,rgba(255,197,61,.30) 0%,rgba(255,154,38,.10) 45%,transparent 75%)}
+.fx-glow{background:radial-gradient(circle,rgba(255,197,61,.14) 0%,transparent 60%)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#A9290B,#D2470F 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* navbar: cold steel with a hot bottom rim */
+.hdr-in{border:0;border-bottom:2px solid transparent;background:linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box}
+.nav a::after{background:var(--sun)}
+
+/* buttons: molten (yellow-hot to orange-hot), dark text */
+.btn,.btn.btn-gold,.st-a a:first-child{background:linear-gradient(180deg,#FFC53D,#FF8A1A);border:0;color:#1A0F05;font-weight:700;box-shadow:0 6px 18px rgba(255,120,20,.32),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:hover,.btn.btn-gold:hover,.st-a a:first-child:hover{background:linear-gradient(180deg,#FFD25E,#FF9A2E);color:#1A0F05;box-shadow:0 8px 24px rgba(255,120,20,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:active,.btn.btn-gold:active{background:#F07C00}
+.btn.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:none}
+.btn.btn-wa{background:#156b3a;color:#fff}
+.btn.qf-go{background:linear-gradient(180deg,#2bb267,#1b8f4e);color:#fff}
+.btn:focus-visible{outline-color:var(--ember)}
+.sticky .q{background:linear-gradient(180deg,#FFC53D,#FF8A1A);color:#1A0F05}
+.btn-link,.more,.fl-a a{color:var(--kd)}
+
+/* headings: the heat line instead of a flat underline */
+.sec>.wrap>h2:first-child::after{width:64px;height:3px;background:var(--heat)}
+.eyebrow,.px-cat,.cc-code,.qb-eye{color:var(--kd);letter-spacing:.04em}
+
+/* sections */
+.alt{background:#FFF3E1!important;box-shadow:none}
+.feat,.alt .feat,.about-feat,.cc,.anc-c,.doc,.pd-box,.trust li,.steps li{background:#fff;border-color:rgba(26,20,17,.06);box-shadow:0 8px 24px rgba(120,60,10,.07)}
+.px-panel{background:#fff;border-color:rgba(26,20,17,.06)}
+.fl-ic,.ind .feat svg{background:#FFF1DC;color:#D2470F;box-shadow:none}
+.feat svg,.about-feat svg,.trust svg,.doc svg,.pd-docs svg,.ticks svg,.px-uses svg,.qb-direct svg,.cc .bdg-brand svg{color:#D2470F}
+.px-menu{border-left-color:rgba(26,20,17,.12)}
+.px-menu [role=tab]::before{background:var(--heat)}
+@media(max-width:860px){.px-menu [role=tab][aria-selected=true]{background:var(--steel);border-color:var(--steel)}}
+.cdots button{background:rgba(26,20,17,.2)}.cdots button.on{background:var(--hot)}
+
+/* trust strip: cold steel, hot top edge, yellow-hot icons */
+.strip-in{background:linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box;border:0;border-top:3px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 44px rgba(28,31,35,.28)}
+.strip svg{color:var(--sun)}
+
+/* How to order: the shop floor at night. Dark steel, copper coil glowing at the sides */
+.alt.order{background:var(--steel)!important;color:#E9E4DE}
+.order h2{color:#fff}.order .sub,.flow li>span:not(.fl-ic){color:#C9C2BA}
+.flow b{color:#fff}
+.order .fl-a a{color:var(--sun)}
+.flow li+li,.flow li+li::before{border-color:rgba(255,255,255,.14)}
+.flow li+li::before{background-color:#2A2E33}
+@media(max-width:860px){.flow li+li{border-top-color:rgba(255,255,255,.14)}}
+.order .fl-ic{background:rgba(255,255,255,.08);color:var(--sun)}
+.order a.fl-wa{background:rgba(255,255,255,.08);color:#45d483}
+.dl-coil .dl-tex{filter:invert(1) sepia(1) saturate(4) hue-rotate(-28deg) brightness(1.05);opacity:.38}
+.order .dl-tag{color:rgba(255,197,61,.86)}.order .dl-tag i{border-color:rgba(255,197,61,.6)}.order .dl-tag i::after{background:rgba(255,197,61,.54)}
+
+/* quote band: white-hot, glowing behind the form */
+.qb{position:relative}
+.qb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 40% 60% at 72% 50%,rgba(255,197,61,.28),transparent 70%)}
+.qb-in{background:rgba(255,255,255,.7);border-color:rgba(26,20,17,.06)}
+.qb-steps b{background:#FFF1DC;color:#B5370F}
+
+/* the founder's promise, in the About band */
+.vow{margin:28px 0 0;padding:6px 0 6px 20px;border-left:3px solid transparent;border-image:linear-gradient(180deg,#C2301A,#FFC53D) 1;font-size:1.35rem;line-height:1.35;color:var(--ink)}
+.vow span{display:block;font:600 .78rem/1.2 "DM Sans",system-ui,sans-serif;font-style:normal;margin-top:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+
+/* footer: cold steel with a hot top edge */
+.ftr{background:var(--heat) top/100% 3px no-repeat,#16181B}
+.ftr a{color:#FFC86B}
+
+/* B1 headings: Fraunces, a warm "soft" serif. Echoes the classical Cinzel wordmark without copying it. */
+h1,h2,.qb-info h2,.px-body h3,.vow{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 60;font-weight:600;letter-spacing:-.015em}
+h1{font-weight:650;letter-spacing:-.025em;line-height:1.08}
+.vow{font-weight:500;font-style:italic}
+
+/* Drawn hero: the line drawing sits straight on the page (no frame, shadow or crop) and gets a wider column.
+   Its heat lines radiate from the pour (.dl-melt--pour in depth.css). Scoped with :has() so the landing pages
+   (hero with a form, no drawing) keep their layout. */
+.hero-i .bu-ill{display:block;width:100%;height:auto;fill:none;vertical-align:top} /* undo the global icon rule svg{fill:currentColor} */
+@media(min-width:861px){.hero-in:has(.bu-ill){grid-template-columns:1fr 1.15fr;gap:40px}}
+.hero:has(.bu-ill)::before{background:radial-gradient(ellipse 34% 46% at 70% 58%,rgba(255,197,61,.26) 0%,rgba(255,154,38,.08) 50%,transparent 75%)}
+
+/* Sun logo: the flames take part of the square, so it is a little larger than the old mark (52px). */
+.lgi{width:60px;height:60px}
+@media(max-width:860px){.lgi{width:54px;height:54px}}
+
+/* Landing pages: the header has no nav, so push the call button to the right end of the bar. */
+.hdr-in>.logo+.btn{margin-left:auto}
