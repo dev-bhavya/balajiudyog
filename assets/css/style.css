@@ -1,5 +1,5 @@
 /* ── Google Font ── */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght,SOFT@9..144,400..800,0..100&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:ital,wght@0,400..800;1,500..600&display=swap');
 
 :root{
   --k:#E67300;--kd:#C85F00;--kdd:#9E4A00;
@@ -898,8 +898,8 @@ body::before{background:none}
 .ftr{background:var(--heat) top/100% 3px no-repeat,#16181B}
 .ftr a{color:#FFC86B}
 
-/* B1 headings: Fraunces, a warm "soft" serif. Echoes the classical Cinzel wordmark without copying it. */
-h1,h2,.qb-info h2,.px-body h3,.vow{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;font-variation-settings:"SOFT" 60;font-weight:600;letter-spacing:-.015em}
+/* Headings: Montserrat (owner, 2026-12-29; replaced Fraunces). Body stays DM Sans, logo wordmark Cinzel. */
+h1,h2,.qb-info h2,.px-body h3,.vow{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.015em}
 h1{font-weight:650;letter-spacing:-.025em;line-height:1.08}
 .vow{font-weight:500;font-style:italic}
 
@@ -916,3 +916,352 @@ h1{font-weight:650;letter-spacing:-.025em;line-height:1.08}
 
 /* Landing pages: the header has no nav, so push the call button to the right end of the bar. */
 .hdr-in>.logo+.btn{margin-left:auto}
+
+/* ── NAVBAR: a subtle sun-glow behind the logo, mixing into the graphite (like the footer's glow) ── */
+.hdr-in{background:radial-gradient(240px 120px at 44px 50%,rgba(255,176,46,.30),rgba(242,106,27,.12) 45%,transparent 75%) padding-box,linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box}
+
+/* ── PRODUCTS: category bar in the B1 look (was the old tan Kesari strip) ── */
+.cat-nav{background:var(--heat) bottom/100% 2px no-repeat,rgba(255,249,240,.93);border-bottom:0;box-shadow:0 8px 20px rgba(120,60,10,.05)}
+.cat-nav a{color:var(--mut)}
+.cat-nav a:hover{background:#FFF1DC;border-color:transparent;color:var(--ink)}
+/* product page: "Need help choosing?" box was white with pale text; make it a steel card like the stats bar */
+.pd-box.pd-help{background:linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box;border:0;border-top:3px solid transparent;color:#D9D2CA}
+.pd-help h3{color:var(--sun)}
+
+/* ── ABOUT (B1) ── */
+.ab-head-in{display:grid;grid-template-columns:1.15fr 1fr;gap:calc(var(--gap) * 2);align-items:end}
+.ab-head .lead{margin-bottom:0}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-radius:18px;overflow:hidden;color:#fff;
+  background:linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box;border-top:3px solid transparent;box-shadow:0 18px 40px rgba(28,31,35,.2)}
+.ab-stats div{padding:18px 20px}.ab-stats div+div{border-left:1px solid rgba(255,255,255,.1)}
+.ab-stats dt{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.ab-stats dd{margin:6px 0 0;font:600 1.45rem/1.15 Montserrat,system-ui,-apple-system,sans-serif}
+.ab-story-in{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--gap) * 2.5);align-items:center}
+.ab-tl{list-style:none;margin:var(--head-gap) 0 0;padding:0;position:relative}
+.ab-tl::before{content:"";position:absolute;left:73px;top:10px;bottom:30px;width:3px;border-radius:3px;background:linear-gradient(180deg,#C2301A,#F26A1B 35%,#FF9933 65%,#FFC53D)}
+.ab-tl li{display:grid;grid-template-columns:56px 1fr;gap:40px;padding:0 0 24px;position:relative}
+.ab-tl li::before{content:"";position:absolute;left:67px;top:6px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #F26A1B;box-sizing:border-box}
+.ab-tl .now::before{background:#FFC53D;border-color:#FFC53D;box-shadow:0 0 0 5px rgba(255,197,61,.25)}
+.ab-tl b{font:700 1.15rem/1.3 Montserrat,system-ui,-apple-system,sans-serif;color:var(--kd);text-align:right}
+.ab-tl .now b{color:var(--ink)}
+.ab-tl h3{margin:0 0 4px;font-size:1.05rem}.ab-tl p{margin:0;color:var(--mut);font-size:.97rem}
+.ab-photos{position:relative;padding-bottom:30%}
+.ab-photos figure{margin:0;border-radius:18px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(120,60,10,.16);background:#fff}
+.ab-photos img{display:block;width:100%;height:100%;object-fit:cover}
+.ab-p1{aspect-ratio:4/3;width:88%;transform:rotate(-1.5deg)}
+.ab-p2{position:absolute;right:0;bottom:0;width:54%;aspect-ratio:1;transform:rotate(2deg)}
+.ab-vmv .feat h3{margin-top:0}
+.ab-values{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ab-values li{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#FFF1DC;color:var(--ink);font-weight:600;font-size:.92rem}
+.ab-values svg{color:#D2470F}
+.ab-partners{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--head-gap)}
+.ab-pc{display:flex;gap:20px;align-items:center;padding:22px;border-radius:var(--r);background:#fff;border:1px solid rgba(26,20,17,.06);box-shadow:0 8px 24px rgba(120,60,10,.07)}
+.ab-logo{flex:none;width:150px;height:84px;display:grid;place-items:center;border-radius:12px;background:#fff;border:1px solid var(--line);padding:10px}
+.ab-logo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ab-logo-txt{font:700 1.05rem/1.15 Montserrat,system-ui,-apple-system,sans-serif;color:var(--ink);text-align:center}
+.ab-pc h3{margin:0 0 2px}.ab-pc-sub{margin:0 0 6px;color:var(--kd);font-size:.85rem;font-weight:600}.ab-pc p{margin:0}
+.ab-why{display:grid;grid-template-columns:1.6fr 1fr;gap:calc(var(--gap) * 2);align-items:start}
+.ab-why-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--head-gap)}
+.ab-why-g .feat p{margin:0}
+.ab-visit{padding:30px;border-radius:20px;color:#D9D2CA;background:radial-gradient(320px 200px at 0% 0%,rgba(242,106,27,.22),transparent 70%) padding-box,linear-gradient(var(--steel),var(--steel)) padding-box,var(--heat) border-box;border-top:3px solid transparent;box-shadow:0 18px 44px rgba(28,31,35,.25)}
+.ab-visit h2{color:#fff;margin:0 0 14px}
+.ab-visit address{font-style:normal;line-height:1.7;display:grid;gap:2px}
+.ab-visit address strong{color:#fff}.ab-visit address span{color:#B9B1A8;font-size:.92rem}
+.ab-visit-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:860px){
+  .ab-head-in,.ab-story-in,.ab-why,.ab-partners{grid-template-columns:1fr}
+  .ab-stats dd{font-size:1.15rem}.ab-stats div{padding:14px 12px}
+  .ab-why-g{grid-template-columns:1fr}
+  .ab-tl::before{left:65px}.ab-tl li{grid-template-columns:52px 1fr;gap:30px}.ab-tl li::before{left:59px}.ab-tl b{font-size:1rem}
+  .ab-pc{flex-direction:column;align-items:flex-start}
+}
+
+/* ── PRODUCTS PAGE (2026-12-29): simple product display ── */
+.cat-nav{position:static;top:auto}                       /* category bar scrolls with the page */
+.pr-list{display:grid;gap:calc(var(--gap) * 2);margin-top:var(--head-gap)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:calc(var(--gap) * 2);align-items:center}
+.pr-img{aspect-ratio:4/3;border-radius:20px;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(110% 90% at 50% 35%,#fff,#F6EBDD 80%);box-shadow:0 16px 40px rgba(120,60,10,.1)}
+.pr-img{position:relative}
+.pr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22px}
+.pr-img.pr-photo img{object-fit:cover;padding:0}        /* bag-on-pile photographs fill the frame */
+.pr-b h3{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-size:clamp(1.45rem,2.4vw,1.95rem);letter-spacing:-.015em;margin:0 0 .4em}
+.pr-b p{color:var(--mut);max-width:46ch;margin:0 0 22px;font-size:1.05rem;line-height:1.65}
+.pr-list-sm{grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pr-list-sm .pr{grid-template-columns:1fr;padding:24px;border-radius:var(--r);background:#fff;border:1px solid rgba(26,20,17,.06);box-shadow:0 8px 24px rgba(120,60,10,.07)}
+.pr-list-sm .pr-b h3{font-size:1.25rem}.pr-list-sm .pr-b p{font-size:.98rem;margin-bottom:16px}
+.pr-list-sm .btn{padding:9px 18px;font-size:.9rem}
+.pr-more{margin:var(--gap) 0 0;color:var(--mut)}
+[id^="spec-"]{scroll-margin-top:110px}
+.glance tr:target>*{background:#FFF1DC;transition:background .4s}
+@media(max-width:860px){.pr,.pr-list-sm{grid-template-columns:1fr;gap:var(--gap)}.pr-list{gap:calc(var(--gap) * 2.5)}}
+
+/* ===== PRODUCTS PAGE, ROUND 2 (2026-12-29): transparent product pictures sit straight on the page ===== */
+.pr-img{aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;overflow:visible;display:flex;justify-content:center;align-items:flex-end}
+.pr-img img,.pr-img.pr-photo img{position:static;inset:auto;width:100%;height:auto;max-height:420px;object-fit:contain;padding:0}
+.pr-img.pr-bag img{max-height:400px;width:auto;max-width:100%}
+.pr-img.pr-round img{max-width:340px}
+.pr-img.pr-photo img{max-width:520px}
+.pr-wide{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.pr-wide .pr-img img{max-height:none}
+.pr-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-size:.95rem}
+.pr-links a{font-weight:600}
+.glance tbody+tbody{border-top:2px solid rgba(26,20,17,.12)}
+.glance tbody:target>tr>*{background:#FFF1DC}
+.feat-cust{font-weight:600;color:var(--steel)}
+.feat-cust::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--heat, #F26A1B);margin-right:8px;vertical-align:middle}
+/* product page picture: transparent bags/scenes, no card behind them */
+.pd-media{background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.pd-media img{padding:0}
+@media(max-width:860px){.pr-wide{grid-template-columns:1fr}.pr-img img,.pr-img.pr-photo img{max-height:340px}.pr-img.pr-bag img{max-height:320px}.pr-img.pr-round img{max-width:260px}}
+.pr:has(.pr-scene){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.pr-img.pr-scene img{max-height:none}
+@media(max-width:860px){.pr:has(.pr-scene){grid-template-columns:1fr}}
+.pr-img.pr-scene img{max-height:520px;width:auto;max-width:100%}
+@media(max-width:860px){.pr-img.pr-scene img{max-height:360px}}
+
+/* ===== PRODUCTS PAGE, ROUND 3 (2026-12-29): carbon additives in one row of three; castables as two centred rows ===== */
+/* Carbon additives: three equal cards, identical picture height, button pinned to the bottom so all three line up */
+.pr-list.pr-grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--gap) * 1.5);align-items:stretch}
+.pr.pr-card{display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:center}
+.pr-card .pr-img,.pr-card .pr-img.pr-bag,.pr-card .pr-img.pr-round,.pr-card .pr-img.pr-photo{height:300px;margin:0 0 var(--gap);background:none;box-shadow:none;border-radius:0;display:flex;align-items:center;justify-content:center}
+.pr-card .pr-img img,.pr-card .pr-img.pr-bag img,.pr-card .pr-img.pr-round img,.pr-card .pr-img.pr-photo img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:0}
+.pr-card .pr-b{flex:1;display:flex;flex-direction:column;align-items:center}
+.pr-card .pr-b h3{font-size:clamp(1.3rem,1.9vw,1.6rem)}
+.pr-card .pr-b p{max-width:36ch;margin:0 auto 20px}
+.pr-card .pr-b .btn{margin-top:auto}
+@media(max-width:1100px){.pr-list.pr-grid3{gap:var(--gap)}.pr-card .pr-img,.pr-card .pr-img.pr-bag,.pr-card .pr-img.pr-round,.pr-card .pr-img.pr-photo{height:240px}}  /* tablet: keep 3 across (no orphan card), smaller pictures */
+@media(max-width:860px){.pr-list.pr-grid3{grid-template-columns:1fr;gap:calc(var(--gap) * 2.5)}.pr-card .pr-img,.pr-card .pr-img.pr-bag,.pr-card .pr-img.pr-round,.pr-card .pr-img.pr-photo{height:260px}}
+/* Refractory castables: four bags across the full content width, then the text block centred underneath */
+.pr.pr-stack{display:flex;flex-direction:column;align-items:center;gap:var(--gap);text-align:center}
+.pr-stack .pr-img{width:100%}
+.pr-stack .pr-img img{width:100%;height:auto;max-height:none;max-width:100%}
+.pr-stack .pr-b{display:flex;flex-direction:column;align-items:center;max-width:720px}
+.pr-stack .pr-b p{max-width:none;margin:0 0 22px}
+.pr-stack .pr-links{justify-content:center}
+.pr-stack .pr-img{aspect-ratio:1600/740;overflow:hidden}   /* castables.webp has ~28% empty transparent band on top: trim it */
+.pr-stack .pr-img img{height:100%;object-fit:cover;object-position:50% 100%}
+/* header, 861–1100 px: logo + 6 nav links + call + Get Quote overflowed by ~6 px; tighten spacing */
+@media(min-width:861px) and (max-width:1100px){.hdr-in{gap:12px}.nav{gap:0}.nav a{padding:10px 8px;font-size:.88rem}}
+/* ===== PRODUCTS PAGE, ROUND 4 (2026-12-29): ramming mass as two cards; one bag size across the page ===== */
+/* Ramming mass: silica | premix, same card system as the carbon row. The picture box has the carbon cards' height
+   (300 / 240 / 260 px) so the sacks render at the carburizer bag's size; the wider scene may use the full card width. */
+.pr-list.pr-grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--gap) * 1.5);align-items:stretch}
+.pr-card .pr-img.pr-scene{height:300px;margin:0 0 var(--gap);display:flex;align-items:center;justify-content:center}
+.pr-card .pr-img.pr-scene img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:0}
+/* Perlite (ancillary): keeps its picture | text row, picture box at the same fixed height so its bag matches too */
+#ancillary .pr-img{height:300px;align-items:center}
+#ancillary .pr-img img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:1100px){.pr-list.pr-grid2{gap:var(--gap)}.pr-card .pr-img.pr-scene,#ancillary .pr-img{height:240px}}
+@media(max-width:860px){.pr-list.pr-grid2{grid-template-columns:1fr;gap:calc(var(--gap) * 2.5)}.pr-card .pr-img.pr-scene,#ancillary .pr-img{height:260px}}
+
+/* ===== VISUAL HIERARCHY, products page only (2026-12-29; NN/g: contrast, scale, grouping) =====
+   Contrast, 3 levels: (1) one filled orange CTA per view (Download catalogue, quote band),
+   (2) product actions as outlined ember buttons, (3) text links.
+   Scale, 3 tiers: headers 43/34 px, sub-headers 24 px (product names) + 18 px (lead), body 16 px; small 14 / 13 px. */
+.pg-std .pr .pr-b a.btn{background:transparent;color:#A63A0E;border:1.5px solid rgba(194,72,16,.55);box-shadow:none;font-weight:600}
+.pg-std .pr .pr-b a.btn::after{display:none}
+.pg-std .pr .pr-b a.btn:hover,.pg-std .pr .pr-b a.btn:focus-visible{background:#FFF1DC;color:#8A2E08;border-color:#C24810;box-shadow:none;transform:none}
+/* sub-header tier: every product name the same size (the castables group was larger) */
+.pg-std .pr-b h3,.pg-std .pr-card .pr-b h3{font-size:1.5rem;line-height:1.25;margin:0 0 8px}
+/* body tier */
+.pg-std .pr-b p{font-size:1rem;line-height:1.6;margin-bottom:20px}
+/* grouping: name sits close to its picture and text; more air between products than inside one */
+.pg-std .pr-card .pr-img{margin-bottom:18px}
+.pg-std .pr-list.pr-grid2,.pg-std .pr-list.pr-grid3{row-gap:56px}
+/* small tier: 14 px for labels and table text, 13 px for secondary notes (was 12-15 px in eight steps) */
+.pg-std .trust b{font-size:.875rem}.pg-std .trust span{font-size:.8125rem}
+.pg-std .tds{font-size:.875rem}.pg-std .glance th small,.pg-std .glance td small{font-size:.8125rem}
+.pg-std .doc b{font-size:.875rem}.pg-std .doc span{font-size:.875rem}.pg-std .tds-note,.pg-std .note{font-size:.8125rem}
+.pg-std .pr-links{font-size:.875rem}
+/* fewer capitals: table headings in sentence case */
+.pg-std .tds thead th{text-transform:none;letter-spacing:0;font-size:.8125rem;font-weight:600;color:var(--ink)}
+.pg-std .bc,.pg-std .cat-nav a,.pg-std .doc em{font-size:.875rem}
+.pg-std .eyebrow{font-size:.8125rem}
+.pg-std .sec .sub{font-size:1rem}
+
+/* ===== 8-POINT GRID, products page only (2026-12-29) =====
+   Spacing and sizes in multiples of 8 (8 16 24 32 40 48 56 64 72); 4 only for small text-level nudges.
+   Line heights on a 4/8 baseline. Inner spacing (inside a card) <= outer spacing (between cards). */
+.pg-std{--g1:8px;--g2:16px;--g3:24px;--g4:32px;--g5:40px;--g6:48px;--g7:56px}
+/* baseline: every text line height is a multiple of 4 (mostly 8) */
+.pg-std main,.pg-std .pr-b p,.pg-std .sec .sub,.pg-std main li{line-height:24px}
+.pg-std .cat-h1{line-height:48px;margin-bottom:var(--g2)}
+.pg-std .sec h2{line-height:40px;margin-bottom:var(--g2)}
+.pg-std .sec h2+.sub{margin-top:calc(var(--g1) * -1)}      /* subtitle sits close to its heading */
+.pg-std .pr-b h3,.pg-std .pr-card .pr-b h3{line-height:32px;margin:0 0 var(--g1)}
+.pg-std .lead{line-height:28px}
+.pg-std .bc{line-height:20px;margin-bottom:var(--g2)}
+.pg-std .eyebrow{line-height:20px;margin-bottom:var(--g2)}
+/* hero */
+.pg-std .cat-top{margin-top:var(--g3);gap:var(--g6)}
+.pg-std .cat-cta{gap:var(--g2)}
+.pg-std .trust{margin-top:var(--g5);gap:var(--g3)}
+.pg-std .trust li{padding:var(--g2);gap:var(--g2)}
+.pg-std .trust b,.pg-std .trust span{line-height:20px}
+.pg-std .trust svg,.pg-std .doc svg{width:24px;height:24px}
+/* category bar */
+.pg-std .cat-nav{padding:var(--g1) 0}
+.pg-std .cat-nav a{padding:var(--g1) var(--g2);line-height:24px}
+/* buttons: fixed 8-multiple heights */
+.pg-std main a.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:24px}
+.pg-std .pr .pr-b a.btn{height:48px;padding:0 var(--g3)}
+.pg-std main a.btn.btn-lg{height:56px;padding:0 var(--g4)}
+/* product lists: inner < outer */
+.pg-std .pr-list{margin-top:var(--g4)}
+.pg-std .pr-list.pr-grid2,.pg-std .pr-list.pr-grid3{row-gap:var(--g7);column-gap:var(--g5)}
+.pg-std .pr-card .pr-img{margin-bottom:var(--g3)}
+.pg-std .pr-b p{margin-bottom:var(--g3)}
+.pg-std .pr-card .pr-img,.pg-std .pr-card .pr-img.pr-bag,.pg-std .pr-card .pr-img.pr-round,.pg-std .pr-card .pr-img.pr-photo,.pg-std .pr-card .pr-img.pr-scene,.pg-std #ancillary .pr-img{height:304px}
+.pg-std .pr.pr-stack{gap:var(--g4)}
+.pg-std .pr-links{gap:var(--g1) var(--g3);margin:var(--g2) 0 0;line-height:24px}
+/* table: 12/16 padding + 24 line = 48 px rows */
+.pg-std .tds th,.pg-std .tds td{padding:12px var(--g2);line-height:24px}
+.pg-std .tds small{line-height:20px;margin-top:0}
+.pg-std .tds-scroll{margin-top:var(--g4)}
+/* documents */
+.pg-std .docs{margin-top:var(--g4);gap:var(--g3)}
+.pg-std .doc{padding:var(--g3);gap:var(--g1)}
+.pg-std .doc b,.pg-std .doc span,.pg-std .doc em{line-height:20px}
+.pg-std .tds-note,.pg-std .note{line-height:20px;margin-top:var(--g2)}
+@media(max-width:1100px){.pg-std .pr-card .pr-img,.pg-std .pr-card .pr-img.pr-bag,.pg-std .pr-card .pr-img.pr-round,.pg-std .pr-card .pr-img.pr-photo,.pg-std .pr-card .pr-img.pr-scene,.pg-std #ancillary .pr-img{height:240px}.pg-std .pr-list.pr-grid3,.pg-std .pr-list.pr-grid2{column-gap:var(--g3)}}
+@media(max-width:860px){.pg-std .pr-card .pr-img,.pg-std .pr-card .pr-img.pr-bag,.pg-std .pr-card .pr-img.pr-round,.pg-std .pr-card .pr-img.pr-photo,.pg-std .pr-card .pr-img.pr-scene,.pg-std #ancillary .pr-img{height:256px}
+  .pg-std .cat-h1{line-height:40px}.pg-std .sec h2{line-height:32px}.pg-std .pr-list.pr-grid2,.pg-std .pr-list.pr-grid3{row-gap:var(--g6)}.pg-std .cat-top{gap:var(--g3)}.pg-std .trust{margin-top:var(--g4);gap:var(--g2)}}
+.pg-std .cat-nav .wrap{padding-left:var(--g1);padding-right:var(--g1);gap:var(--g1)}
+.pg-std .tds-note{margin-bottom:0}
+/* phone: the spec table scrolls sideways; fixed 8-multiple columns so no column is squeezed (Product used to take 334 of 348 px) */
+@media(max-width:860px){.pg-std .glance{table-layout:fixed;width:712px;min-width:712px}
+  .pg-std .glance tr>*:nth-child(1){width:200px}.pg-std .glance tr>*:nth-child(2){width:200px}.pg-std .glance tr>*:nth-child(3),.pg-std .glance tr>*:nth-child(4),.pg-std .glance tr>*:nth-child(5){width:104px}}
+
+/* ===== TYPE SCALE, products page only (2026-12-29; Material Design 2 type system) =====
+   Role -> M2 style: page title H3 · section heading H4 · product name H5 · hero lead H6 (regular) · descriptions Body 1 ·
+   table/nav/links Body 2 · labels Subtitle 2 · notes Caption · eyebrow Overline · actions Button.
+   Sizes, line heights and tracking follow M2 (line heights snapped to the 8-point grid); brand fonts and heading weights kept. */
+.pg-std main{--t-h3:48px;--t-h4:34px;--t-h5:24px;--t-h6:20px;--t-s1:16px;--t-b1:16px;--t-b2:14px;--t-s2:14px;--t-cap:12px;--t-ovl:12px;--t-btn:14px}
+.pg-std main .cat-h1{font-size:var(--t-h3);line-height:56px;letter-spacing:0}
+.pg-std main .sec h2{font-size:var(--t-h4);line-height:40px;letter-spacing:.25px}
+.pg-std main .pr-b h3,.pg-std main .pr-card .pr-b h3{font-size:var(--t-h5);line-height:32px;letter-spacing:0}
+.pg-std main .lead{font-size:var(--t-h6);line-height:32px;font-weight:400;letter-spacing:.15px}
+/* Body 1: reading text */
+.pg-std main .pr-b p,.pg-std main .sec .sub{font-size:var(--t-b1);line-height:24px;letter-spacing:.5px}
+/* Body 2: table cells, breadcrumbs, category bar, inline links, document text */
+.pg-std main .tds td,.pg-std main .bc,.pg-std main .cat-nav a,.pg-std main .pr-links,.pg-std main .doc span,.pg-std main .doc em,.pg-std main .btn-link{font-size:var(--t-b2);line-height:20px;letter-spacing:.25px}
+.pg-std main .tds td{line-height:24px}
+/* Subtitle 2: short medium-emphasis labels */
+.pg-std main .tds th,.pg-std main .tds thead th,.pg-std main .trust b,.pg-std main .doc b{font-size:var(--t-s2);line-height:24px;font-weight:500;letter-spacing:.1px}
+.pg-std main .glance tbody th a{font-weight:600}
+/* Caption: annotations, used sparingly */
+.pg-std main .tds small,.pg-std main .trust span,.pg-std main .tds-note,.pg-std main .note{font-size:var(--t-cap);line-height:20px;letter-spacing:.4px}
+/* Overline: the one small label that introduces the page title */
+.pg-std main .eyebrow{font-size:var(--t-ovl);line-height:20px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase}
+/* Button: actions (sentence case kept, see IdentityImprovisation.md) */
+.pg-std main .pr .pr-b a.btn{font-size:var(--t-btn);font-weight:600;letter-spacing:.5px}
+.pg-std main a.btn.btn-lg{font-size:var(--t-s1);font-weight:600;letter-spacing:.15px}
+/* phone: step each heading down one M2 style (H3->H4, H4->H5, H5->H6, H6->Subtitle 1) */
+@media(max-width:860px){.pg-std main{--t-h3:34px;--t-h4:24px;--t-h5:20px;--t-h6:16px}
+  .pg-std main .cat-h1{line-height:40px}.pg-std main .sec h2{line-height:32px;letter-spacing:0}.pg-std main .pr-b h3,.pg-std main .pr-card .pr-b h3{line-height:28px}.pg-std main .lead{line-height:28px}}
+
+/* ===== PRODUCTS PAGE TEMPLATE (2026-12-29, owner; to be reused on other pages) =====
+   One background (the hero colour) for the whole page; every section separated by the same divider;
+   centred section headings; hero = breadcrumb + title + full-width lead; page closes with specs, trust row, then the download. */
+.pg-std{--page:#FFF1DE;--warm:#FFF1DE}
+.pg-std,.pg-std main .sec,.pg-std .ph-head{background:#FFF1DE}
+.pg-std .cat-nav{background:var(--heat) bottom/100% 2px no-repeat,#FFF1DE;border-top:1px solid rgba(26,20,17,.08)}
+/* the site divider (hairline + gold diamond) now appears between EVERY pair of sections, since no section is tinted;
+   the diamond's ring takes the page colour */
+.pg-std main .sec.cat-sec::after{box-shadow:0 0 0 4px #FFF1DE}
+/* centred section headings, their accent bar and subtitle */
+.pg-std main .sec>.wrap>h2{text-align:center}
+.pg-std main .sec>.wrap>h2:first-child::after{margin-left:auto;margin-right:auto}
+.pg-std main .sec>.wrap>.sub{text-align:center;max-width:none}
+/* hero: the lead runs the full width of the content column */
+.pg-std main .ph-head .lead{max-width:none;margin:0}
+/* ancillary: one centred card like the others */
+.pg-std .pr-list.pr-grid1{display:grid;grid-template-columns:minmax(0,560px);justify-content:center}
+/* castables: datasheet links are a separate, labelled group of text links, well clear of the button */
+.pg-std main .pr-stack .pr-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--g1) var(--g3);margin:var(--g3) 0 0;padding-top:var(--g2);border-top:1px solid rgba(26,20,17,.08);min-width:min(560px,100%)}
+.pg-std main .pr-links span{color:var(--mut);font-weight:500}
+/* end of page: trust row, then the catalogue download centred */
+.pg-std main #glance .trust{margin-top:var(--g6)}
+.pg-std main .cat-end{display:flex;flex-direction:column;align-items:center;gap:var(--g2);margin-top:var(--g6);text-align:center}
+/* castables group picture: smaller, centred (owner 2026-12-29); at 720 px wide each bag is about the same height as the other product bags (~300 px) */
+.pg-std main .pr-stack .pr-img{max-width:720px;margin-left:auto;margin-right:auto}
+/* products page background: white (owner 2026-12-29), still one colour for hero, category bar and every section */
+.pg-std{--page:#FFFFFF;--warm:#FFFFFF}
+.pg-std,.pg-std main .sec,.pg-std .ph-head{background:#FFFFFF}
+.pg-std .cat-nav{background:var(--heat) bottom/100% 2px no-repeat,#FFFFFF}
+.pg-std main .sec.cat-sec::after{box-shadow:0 0 0 4px #FFFFFF}
+
+/* ===== PAGE STANDARD (2026-12-29): the products-page template on every page except home =====
+   The products-page rules above now use .pg-std (set by layout() on every page but home), so they apply site-wide.
+   Below: the pieces other pages need on top of them. */
+/* one white background: no tinted bands */
+.pg-std main .sec.alt,.pg-std main .sec{background:#FFFFFF!important;box-shadow:none}
+/* the same divider (hairline + gold diamond) between every pair of sections */
+.pg-std main .sec+.sec::before{content:"";position:absolute;left:50%;top:0;width:min(560px,70%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(200,135,30,.55),transparent);z-index:1}
+.pg-std main .sec+.sec::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--gold);box-shadow:0 0 0 4px #FFFFFF;z-index:1}
+/* hero: breadcrumb + H3 title + full-width lead */
+.pg-std main .ph-head h1{font-size:var(--t-h3);line-height:56px;letter-spacing:0;margin-bottom:var(--g2)}
+.pg-std main .ph-head .lead{font-size:var(--t-h6);line-height:32px;font-weight:400;letter-spacing:.15px}
+@media(max-width:860px){.pg-std main .ph-head h1{line-height:40px}.pg-std main .ph-head .lead{line-height:28px}}
+/* headings that are not section headings take smaller roles: card titles H6, product-page sub-sections H5 */
+.pg-std main .feat h2,.pg-std main .feat h3{font-size:var(--t-h6);line-height:32px;letter-spacing:.25px;text-align:left}
+.pg-std main .pd-main>h2,.pg-std main .sec .pd-main h2{font-size:var(--t-h5);line-height:32px;text-align:left}
+.pg-std main .pd-main>h2::after{display:none}
+/* home: white background too (owner 2026-12-29) */
+.pg-home{--page:#FFFFFF;--warm:#FFFFFF}
+body.pg-home{background:#FFFFFF}
+.pg-home .sec.alt:not(.order){background:#FFFFFF!important}
+/* PAGE STANDARD 2: blog cards match the product and industry cards (serif H6 title, no eyebrow) */
+.pg-std main .pc-b h3{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-size:var(--t-h6);line-height:32px;font-weight:600;letter-spacing:.15px;margin:0 0 var(--g1)}
+/* Long reading text (blog posts, privacy, terms) keeps left-aligned headings: rule 4 */
+.pg-std main .sec>.wrap.prose>h2,.pg-std main .prose h2,.pg-std main .prose h3{text-align:left}
+.pg-std main .prose h2::after{margin-left:0;margin-right:auto}
+/* HERO FULL WIDTH (owner, 2026-12-29): H1 and lead use the full content width on every standard page */
+.pg-std main .ph-head h1{max-width:none}
+.pd-intro h1{margin:0 0 var(--g2)}
+.pd-intro .bdgs{margin:0 0 var(--g2)}
+.pd-head .pd-top{margin-top:var(--g5);grid-template-columns:1fr 1fr;align-items:center}
+.pd-head .pd-info .cta{margin-top:0}
+.pd-head .pd-stats{grid-template-columns:1fr 1fr;margin:var(--g4) 0 0}
+.pd-head .pd-stats div:nth-child(3){border-left:0}
+.pd-head .pd-stats div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:860px){.pd-head .pd-top{grid-template-columns:1fr;margin-top:var(--g4)}}
+/* About Us: why-us tiles in one row of four now the visit card is gone */
+.ab-why-g{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.ab-why-g{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ab-why-g{grid-template-columns:1fr}}
+
+/* CONTACT PAGE LAYOUT (2026-12-29) */
+/* two columns whose headings share one top line: the left column takes the card's top padding + border */
+.pg-std main .ct-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g6);align-items:start}
+.pg-std main .ct-grid>.card{padding:var(--g4)}
+.pg-std main .ct-info{padding-top:calc(var(--g4) + 1px)}
+.pg-std main .ct-grid h2{margin:0 0 var(--g2);text-align:left}
+.pg-std main .ct-who{margin:0 0 var(--g3);color:var(--mut)}
+/* call + WhatsApp side by side, same height */
+.pg-std main .ct-btns{display:flex;flex-wrap:wrap;gap:var(--g2);margin:0 0 var(--g4)}
+.pg-std main .ct-btns a.btn{height:48px;padding:0 var(--g3);gap:var(--g1);font-size:var(--t-btn);font-weight:600;letter-spacing:.5px;margin:0}
+.pg-std main .ct-btns a.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+/* contact list: one row per item, icon + label + value */
+.pg-std main .ct-list{list-style:none;margin:0;padding:0;border-top:1px solid rgba(26,20,17,.08)}
+.pg-std main .ct-list li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--g2);align-items:start;padding:var(--g2) 0;border-bottom:1px solid rgba(26,20,17,.08)}
+.pg-std main .ct-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:var(--g1);background:#FFF1DC}
+.pg-std main .ct-ic svg{width:20px;height:20px;fill:#C24810}
+.pg-std main .ct-list b{display:block;font-size:var(--t-s2);line-height:20px;font-weight:600;letter-spacing:.1px;color:var(--ink)}
+.pg-std main .ct-list a,.pg-std main .ct-list address,.pg-std main .ct-list span:not(.ct-ic){display:block;font-style:normal;font-size:var(--t-b1);line-height:20px;letter-spacing:.25px;color:var(--ink);overflow-wrap:anywhere}
+.pg-std main .ct-list a{color:#A63A0E}
+/* map: a full-width row below both columns, same content edges */
+.pg-std main .ct-map{margin-top:var(--g6)}
+.pg-std main .ct-map .map{display:block;width:100%;height:360px;margin:0;border:1px solid rgba(26,20,17,.08);border-radius:var(--r)}
+.pg-std main .ct-map p{margin:var(--g2) 0 0;font-size:var(--t-b2);line-height:20px}
+.pg-std main .ct-map p a{color:#A63A0E;font-weight:600}
+@media(max-width:860px){
+  .pg-std main .ct-grid{grid-template-columns:minmax(0,1fr);gap:var(--g5)}
+  .pg-std main .ct-info{padding-top:0}
+  .pg-std main .ct-grid>.card{padding:var(--g3)}
+  .pg-std main .ct-btns{display:grid;grid-template-columns:1fr 1fr;gap:var(--g1)}
+  .pg-std main .ct-btns a.btn{padding:0 var(--g2)}
+  .pg-std main .ct-map{margin-top:var(--g5)}
+  .pg-std main .ct-map .map{height:280px}}
+@media(max-width:860px){.pg-std main .ct-btns a.btn{padding:0 var(--g1);white-space:nowrap}}
