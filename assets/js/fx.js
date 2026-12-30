@@ -1,6 +1,4 @@
 /* Light visual effects. ~1 KB, no libraries.
-   - cursor glow behind content (desktop, fine pointer only)
-   - spotlight on cards under the cursor
    - sections fade up when they scroll into view
    All off when the user prefers reduced motion. */
 (function () {
@@ -17,30 +15,11 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    secs.forEach(function (s) { s.classList.add('rv'); io.observe(s); });
+    // the 3D hero (.hx3) is never hidden: its headline must paint at once (it has its own entrance)
+    secs.forEach(function (s) { if (s.classList.contains('hx3')) return; s.classList.add('rv'); io.observe(s); });
   }
   if (reduce || !fine) return;
 
-  // Cursor glow + card spotlight, batched into one frame
-  var glow = document.querySelector('.fx-glow');
-  var x = 0, y = 0, card = null, queued = false;
-  var CARDS = '.feat,.pc,.about-feat,.steps li,.card,.mii,.ftr-cta';
-  function frame() {
-    queued = false;
-    if (glow) glow.style.transform = 'translate3d(' + (x - 300) + 'px,' + (y - 300) + 'px,0)';
-    if (card) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (x - r.left) + 'px');
-      card.style.setProperty('--my', (y - r.top) + 'px');
-    }
-  }
-  document.addEventListener('pointermove', function (e) {
-    x = e.clientX; y = e.clientY;
-    card = e.target.closest ? e.target.closest(CARDS) : null;
-    if (glow) glow.classList.add('on');
-    if (!queued) { queued = true; requestAnimationFrame(frame); }
-  }, { passive: true });
-  document.addEventListener('pointerleave', function () { if (glow) glow.classList.remove('on'); });
 })();
 
 /* Home product explorer: vertical tabs (arrow keys, Home/End). Independent of motion settings. */
@@ -91,7 +70,7 @@
   var fill = rail.querySelector('.rail-fill'), dot = rail.querySelector('.rail-dot'), label = rail.querySelector('.rail-label');
   var secs = [].slice.call(document.querySelectorAll('main > section')).filter(function (s) { return s.querySelector('h1,h2'); });
   var ticks = [], H = 0, max = 1, queued = false, current = '';
-  function name(s) { var h = s.querySelector('h2') || s.querySelector('h1'); return s.classList.contains('hero') ? 'Start' : (h.textContent || '').trim(); }
+  function name(s) { var h = s.querySelector('h2') || s.querySelector('h1'); return (s.classList.contains('hero') || s.classList.contains('hx3')) ? 'Start' : (h.textContent || '').trim(); }
   function layout() {
     H = rail.clientHeight; max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     ticks.forEach(function (t) { t.el.remove(); }); ticks = [];
