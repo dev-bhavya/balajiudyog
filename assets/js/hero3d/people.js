@@ -1,7 +1,7 @@
 // Workers for the 3D hero diorama: five chibi "clay" foundry workers in hard hats and hi-vis vests,
 // each with a small looping job around the furnace. makeWorker() builds one rig (pivots at hips,
 // shoulders, elbows and neck); hands are placed with a small two-bone IK so they stay on their tools.
-import { THREE, C, clay, rbox, cyl, group, at, canvasTex, clamp01 } from './kit.js?v=f6700b26';
+import { THREE, C, clay, rbox, cyl, group, at, canvasTex, clamp01 } from './kit.js?v=7daeb58d';
 
 const TAU = Math.PI * 2;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);

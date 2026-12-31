@@ -2,8 +2,8 @@
 // Modules (furnace.js, people.js, props.js, fx.js) each export build(ctx) -> { group, update(t, dt), anchors? }.
 // Coordinates: y up, island top at y=0, island spans x,z in [-6.5, 6.5]. Camera looks from +x,+y,+z (isometric),
 // so on screen: +x goes right-down, +z goes left-down, -z goes right-up, -x goes left-up (kept clear for the headline).
-import { THREE, C, clay, rbox, canvasTex, clamp01, easeOutBack, easeOutCubic } from './kit.js?v=f6700b26';
-import { solve, textBox } from './frame.js?v=f6700b26';
+import { THREE, C, clay, rbox, canvasTex, clamp01, easeOutBack, easeOutCubic } from './kit.js?v=7daeb58d';
+import { solve, textBox, stageBox } from './frame.js?v=7daeb58d';
 
 const host = document.querySelector('[data-hero3d]');
 const canvas = host.querySelector('canvas');
@@ -51,7 +51,7 @@ function layout() {
   renderer.setSize(W, H, false);
   textR = measureText();
   const hdr = document.querySelector('.hdr'); const navBottom = hdr ? hdr.getBoundingClientRect().bottom - host.getBoundingClientRect().top : 92;
-  F = POSTER_MODE ? { pxu: +(params.get('pxu') || 72), Fx: +(params.get('fx') || 860), Fy: +(params.get('fy') || 640) } : solve(W, H, textR, navBottom);
+  F = POSTER_MODE ? { pxu: +(params.get('pxu') || 72), Fx: +(params.get('fx') || 860), Fy: +(params.get('fy') || 640) } : solve(W, H, textR, navBottom, stageBox(host));
   if (params.has('zoom')) F = { pxu: H / (2 * (+params.get('zoom') || 3)), Fx: W * .5, Fy: H * .55 };   // inspection close-up
   frameCamera();
 }
@@ -108,7 +108,7 @@ const ctx = {
 
 const parts = [];
 async function load(name) {
-  try { const m = await import(`./${name}.js?v=f6700b26`); const p = m.build(ctx); if (p) { parts.push(p); if (p.group) scene.add(p.group); (p.anchors || []).forEach(a => ctx.anchors.push(a)); } }
+  try { const m = await import(`./${name}.js?v=7daeb58d`); const p = m.build(ctx); if (p) { parts.push(p); if (p.group) scene.add(p.group); (p.anchors || []).forEach(a => ctx.anchors.push(a)); } }
   catch (e) { console.warn('[hero3d] module', name, 'not loaded:', e.message); }
 }
 
@@ -160,11 +160,14 @@ function tick(now) {
   if (running && !reduce && tOverride === null) requestAnimationFrame(tick);
 }
 
-addEventListener('resize', layout);
+addEventListener('resize', () => { layout(); onScroll(); });
 // Scroll hand-off: the canvas and pins drift up at 0.6x, the camera eases back, pins fade (owner choice 2026-12-30).
 let lastScrollP = 0;
 function onScroll() {
-  const r = host.getBoundingClientRect(); scrollP = clamp01(-r.top / Math.max(1, r.height));
+  const r = host.getBoundingClientRect();
+  // stacked (phone) layout: the scene sits below the text, so no scroll drift or fade; it must stay fully visible
+  if (F.mode === 'stacked') { scrollP = 0; canvas.style.transform = labelsEl.style.transform = ''; labelsEl.style.opacity = ''; host.style.setProperty('--sp', 0); return; }
+  scrollP = clamp01(-r.top / Math.max(1, r.height));
   const y = (scrollP * r.height * 0.4).toFixed(1);
   canvas.style.transform = labelsEl.style.transform = `translate3d(0,${y}px,0)`;
   labelsEl.style.opacity = (1 - clamp01(scrollP / 0.3)).toFixed(3);

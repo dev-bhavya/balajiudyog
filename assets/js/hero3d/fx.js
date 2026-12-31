@@ -1,5 +1,5 @@
 // Motion graphics layer: sparks from the melt, carbon charges falling from the chute, heat haze, drifting embers.
-import { THREE, canvasTex, clay } from './kit.js?v=f6700b26';
+import { THREE, canvasTex, clay } from './kit.js?v=7daeb58d';
 
 const dotTex = (inner, outer) => canvasTex(64, 64, (g, w, h) => {
   const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);

@@ -1,7 +1,7 @@
 // The hero object: a cutaway induction furnace whose wall layers are Balaji Udyog's products.
 // Outside in: steel shell + yoke > copper induction coil > Coilcoat > ramming-mass lining > molten steel.
 // Top collar and spout are castable. The cut wedge faces the isometric camera (azimuth 45°).
-import { THREE, C, clay, rbox, cyl, sphere, torus, lathe, group, canvasTex, easeOutCubic, clamp01 } from './kit.js?v=f6700b26';
+import { THREE, C, clay, rbox, cyl, sphere, torus, lathe, group, canvasTex, easeOutCubic, clamp01 } from './kit.js?v=7daeb58d';
 
 const D2R = Math.PI / 180;
 // Lathe angle φ: point = (r sin φ, y, r cos φ). Camera direction (+x,+z) is φ = 45°.

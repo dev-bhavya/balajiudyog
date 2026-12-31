@@ -2,7 +2,7 @@
 // the coil power cabinet, the dispatch truck, an overhead crane with a swinging ladle, and small floor details.
 // Built only from kit.js so it matches the rest of the toy-clay world. build(ctx) -> { group, update, anchors }.
 // Island: rounded rectangle 12.6 x 11.8 (corner r 2.7); props stay inside x in [-5.9,5.9], z in [-5.5,5.5].
-import { THREE, C, clay, rbox, cyl, sphere, capsule, torus, lathe, canvasTex, clamp01, easeOutCubic, easeInOut, lerp } from './kit.js?v=f6700b26';
+import { THREE, C, clay, rbox, cyl, sphere, capsule, torus, lathe, canvasTex, clamp01, easeOutCubic, easeInOut, lerp } from './kit.js?v=7daeb58d';
 
 const PI = Math.PI;
 const UP = new THREE.Vector3(0, 1, 0);

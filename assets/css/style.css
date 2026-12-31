@@ -1,5 +1,5 @@
 /* ── Google Font ── */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:ital,wght@0,400..800;1,500..600&family=Instrument+Serif:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:ital,wght@0,400..800;1,500..600&family=Instrument+Serif:ital@1&display=swap');
 
 :root{
   --k:#E67300;--kd:#C85F00;--kdd:#9E4A00;
@@ -45,14 +45,14 @@ svg{width:1.1em;height:1.1em;fill:currentColor;vertical-align:-.18em}
   box-shadow:0 14px 40px rgba(20,16,10,.28),inset 0 1px 0 rgba(255,255,255,.06)}
 .logo{text-decoration:none;display:flex;align-items:center;gap:12px;flex:none}
 .lgi{width:52px;height:52px;flex:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
-/* statement wordmark: classical temple caps, gold leaf */
+/* wordmark: Archivo Expanded, the same face as the lettering on the product bags (owner pick, 2026-12-31; replaced Cinzel) */
 .lg{display:inline-flex;flex-direction:column;align-items:stretch;line-height:1}
-.lg b{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-size:1.85rem;font-weight:800;letter-spacing:.12em;margin-right:-.12em;
+.lg b{font-family:Archivo,"DM Sans",system-ui,sans-serif;font-stretch:125%;font-size:1.55rem;font-weight:800;letter-spacing:.05em;margin-right:-.05em;
   background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 55%,var(--gold3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   text-shadow:0 1px 0 rgba(0,0,0,.001)}
-.lg em{display:flex;align-items:center;gap:8px;font-style:normal;font-family:Cinzel,Georgia,serif;font-size:.62rem;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:#f3e6cf;margin-top:4px}
+.lg em{display:flex;align-items:center;gap:8px;font-style:normal;font-family:Archivo,"DM Sans",system-ui,sans-serif;font-stretch:100%;font-size:.6rem;font-weight:600;letter-spacing:.55em;text-transform:uppercase;color:#f3e6cf;margin-top:4px}
 .lg em::before,.lg em::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.lg em::after{background:linear-gradient(90deg,var(--gold),transparent);margin-left:-.5em}
+.lg em::after{background:linear-gradient(90deg,var(--gold),transparent);margin-left:-.55em}
 .nav{display:flex;gap:4px;margin:0 auto}
 .nav a{position:relative;padding:10px 12px;text-decoration:none;color:rgba(255,255,255,.72);font-weight:500;font-size:.93rem;transition:color .15s}
 .nav a::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--gold);transform:translateX(-50%) scale(0);transition:transform .2s}
@@ -270,7 +270,7 @@ details p{margin:.6em 0 0}
   .hero-badge{display:none}
   .mt-l{display:flex}
   .hdr{top:8px;margin-top:8px;padding:0 10px}.hdr-in{position:relative;gap:10px;min-height:60px;padding:0 8px 0 12px}
-  .lgi{width:42px;height:42px}.lg b{font-size:1.3rem}.lg em{font-size:.55rem}
+  .lgi{width:42px;height:42px}.lg b{font-size:1.12rem}.lg em{font-size:.52rem}
   .hdr-act{margin-left:auto;order:2}.mt-l{order:3}.hdr-act .btn-gold{display:none}
   .nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;background:rgba(20,17,14,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;padding:12px;border:1px solid rgba(232,176,74,.25);border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
   .nav a{padding:12px 14px;border-radius:12px}.nav a::after{display:none}.nav a[aria-current]{background:rgba(232,176,74,.12);color:var(--gold2)}
@@ -354,7 +354,7 @@ body:has(#quote-band) .ftr-cta{display:none}
 .cl-badge{position:absolute;right:2%;bottom:14%;z-index:6;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;
   background:rgba(20,17,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(232,176,74,.4);color:#f3e6cf;
   box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.cl-badge-unused b{font-family:Cinzel,Georgia,serif;font-size:1.7rem;line-height:1;background:linear-gradient(180deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cl-badge-unused b{font-family:Archivo,system-ui,sans-serif;font-stretch:125%;font-size:1.7rem;line-height:1;background:linear-gradient(180deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cl-badge span{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
 .collage:hover .cl-badge{transform:translate(8px,6px)}
 @media(max-width:860px){.collage{max-width:440px}.cl{border-width:4px}.cl-badge-unused b{font-size:1.35rem}}
@@ -898,7 +898,7 @@ body::before{background:none}
 .ftr{background:var(--heat) top/100% 3px no-repeat,#16181B}
 .ftr a{color:#FFC86B}
 
-/* Headings: Montserrat (owner, 2026-12-29; replaced Fraunces). Body stays DM Sans, logo wordmark Cinzel. */
+/* Headings: Montserrat (owner, 2026-12-29; replaced Fraunces). Body stays DM Sans, logo wordmark Archivo Expanded. */
 h1,h2,.qb-info h2,.px-body h3,.vow{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:600;letter-spacing:-.015em}
 h1{font-weight:650;letter-spacing:-.025em;line-height:1.08}
 .vow{font-weight:500;font-style:italic}
@@ -1332,3 +1332,24 @@ html.hx-poster .hx3::before,html.hx-poster .hx3::after{display:none}
 .hx3 h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.01em;line-height:.95;
   padding-right:.08em;background:linear-gradient(90deg,#C2301A 0%,#D9480F 55%,#DB6E12 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hx3 .cta{flex-direction:column;align-items:flex-start;gap:16px}
+/* HIGHLIGHT (owner, 2026-12-31): the hero's "furnaces running." style, reusable as .hl on any heading keyword.
+   Instrument Serif italic + the navbar heat gradient (stops at #DB6E12 for >= 3:1 on light backgrounds).
+   On dark bands the gradient runs the navbar's lighter end (orange to gold). */
+.hl{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-.01em;line-height:inherit;
+  padding-right:.08em;margin-right:-.04em;background:linear-gradient(90deg,#C2301A 0%,#D9480F 55%,#DB6E12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.order .hl,.ftr .hl,.strip .hl,.pd-help .hl{background-image:linear-gradient(90deg,#FF7A2A 0%,#FFA23F 55%,#FFC53D 100%)}
+/* the promise quote: the whole line is highlighted (the older `.vow span` rule styles the "Our promise" label; undo it here) */
+.vow{font-style:normal}
+.vow span.hl{display:inline;font:italic 400 2rem/1.15 "Instrument Serif",Georgia,serif;text-transform:none;letter-spacing:-.005em;margin:0;opacity:1;color:transparent}
+/* HERO 3D on phones (owner, 2026-12-31): the hero grows with its content instead of being one screen tall,
+   so iPhone toolbars and the bottom call bar can't crop the scene. Text first, then .hx3-stage, the area the
+   scene is fitted into (frame.js stageBox). Same condition as STACKED_MQ in frame.js. */
+.hx3-stage{display:none}
+@media (max-width:860px),(max-aspect-ratio:23/20){
+  .pg-home .hx3{height:auto;min-height:0}
+  .hx3-in{height:auto}
+  .hx3-t{padding-top:calc(var(--hdr-total) + 24px);translate:none}
+  .hx3-stage{display:block;height:min(calc(67vw + 72px),620px)}
+  .hx3::after{height:48px}
+  .hx3::before{width:100%;background:radial-gradient(ellipse 90% 30% at 40% 18%,rgba(255,252,246,.92) 0%,rgba(255,247,235,.7) 50%,rgba(255,228,190,0) 80%)}
+}

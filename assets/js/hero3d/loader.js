@@ -4,7 +4,7 @@
 //  - first visit in the session + quick load -> build-up intro; otherwise the poster shows and the live
 //    scene cross-fades in on the finished state; any failure leaves the poster.
 // Test params: ?hx=poster (never load 3D), ?hxdelay=3000 (slow load), ?intro=1|0 (force), ?hxdeadline=ms.
-import { solve, posterBox, textBox } from './frame.js?v=f6700b26';
+import { solve, posterBox, textBox, stageBox } from './frame.js?v=7daeb58d';
 
 const host = document.querySelector('[data-hero3d]');
 if (host) {
@@ -19,7 +19,7 @@ if (host) {
     if (!poster) return;
     const hr = host.getBoundingClientRect(), text = textBox(host, textEl);
     const hdr = document.querySelector('.hdr'); const navBottom = hdr ? hdr.getBoundingClientRect().bottom - hr.top : 92;
-    const b = posterBox(solve(host.clientWidth, host.clientHeight, text, navBottom));
+    const b = posterBox(solve(host.clientWidth, host.clientHeight, text, navBottom, stageBox(host)));
     Object.assign(poster.style, { left: b.left.toFixed(1) + 'px', top: b.top.toFixed(1) + 'px', width: b.width.toFixed(1) + 'px', height: b.height.toFixed(1) + 'px' });
   }
   place(); addEventListener('resize', place);
@@ -51,7 +51,7 @@ if (host) {
     if (wantIntro) setTimeout(() => { deadlinePassed = true; if (!ready) showPoster(); }, Math.max(0, DEADLINE - performance.now()));
     host.addEventListener('hero3d:ready', () => { ready = true; host.classList.add('live'); });
     host.addEventListener('hero3d:lost', () => { host.classList.remove('live'); showPoster(); });
-    const go = () => setTimeout(() => import('./scene.js?v=f6700b26').catch(e => { console.warn('[hero3d]', e); showPoster(); }), +(q.get('hxdelay') || 0));
+    const go = () => setTimeout(() => import('./scene.js?v=7daeb58d').catch(e => { console.warn('[hero3d]', e); showPoster(); }), +(q.get('hxdelay') || 0));
     const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
     // after the first paint (module scripts run after parsing), not after 'load': fonts and images must not hold it back
     requestAnimationFrame(() => requestAnimationFrame(() => idle(go, { timeout: 500 })));

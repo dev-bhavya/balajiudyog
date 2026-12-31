@@ -14,9 +14,11 @@ export const POSTER = { w: 1440, h: 1000, pxu: 57.6, fx: 688, fy: 512 };
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-export function solve(w, h, text, navBottom = 92) {
-  const a = w / h;
-  if (a >= 1.15) {
+// Stacked layout (phones, portrait tablets): same test as the CSS media query in style.css.
+export const STACKED_MQ = '(max-width: 860px), (max-aspect-ratio: 23/20)';
+
+export function solve(w, h, text, navBottom = 92, stage = null) {
+  if (!stage) {
     // desktop / landscape: scale from height, furnace at 64% unless the text needs more room
     let pxu = clamp(h / 12.4, 52, 88);
     const textRight = text ? text.right : w * 0.42;
@@ -27,12 +29,10 @@ export function solve(w, h, text, navBottom = 92) {
     Fy = Math.min(Fy, h - (EXT.down - 0.6) * pxu);               // truck may bleed a little into the bottom fade
     return { pxu, Fx, Fy, mode: 'wide' };
   }
-  // stacked (phone, portrait tablet, square): scene under the text
-  let pxu = Math.min(w / 12.5, h / 15);
-  const textBottom = text ? text.bottom : h * 0.55;
-  let Fy = Math.max(h * 0.70, textBottom + 8 + EXT.up * pxu);
-  if (Fy + EXT.down * pxu > h + 40) { pxu = Math.max(18, (h + 40 - textBottom - 8) / (EXT.up + EXT.down)); Fy = textBottom + 8 + EXT.up * pxu; }
-  return { pxu, Fx: w * 0.52, Fy, mode: 'stacked' };
+  // stacked: the scene fits completely inside the .hx3-stage area under the text (owner 2026-12-31: nothing cropped on phones)
+  const pad = 16, bottom = 40;                                   // room above the crane / below the truck (bottom fade)
+  const pxu = Math.min(w / 12.6, (stage.height - pad - bottom) / (EXT.up + EXT.down));
+  return { pxu, Fx: w * 0.5 + 0.2 * pxu, Fy: stage.top + pad + EXT.up * pxu, mode: 'stacked' };
 }
 
 // Where to draw the poster so its furnace lands on (Fx, Fy) at scale pxu.
@@ -42,6 +42,11 @@ export function posterBox(f) {
 }
 
 // Tight box round the actual text (not the 560px block), so labels only hide where they would really touch it.
+// The stage area (host-relative) in the stacked layout, or null on wide screens.
+export function stageBox(host) {
+  const st = host.querySelector('.hx3-stage'); if (!st || !matchMedia(STACKED_MQ).matches) return null;
+  const hr = host.getBoundingClientRect(), r = st.getBoundingClientRect(); return r.height ? { top: r.top - hr.top, height: r.height } : null;
+}
 export function textBox(host, textEl) {
   if (!textEl) return null; const hr = host.getBoundingClientRect(); let l = 1e9, r = -1e9, t = 1e9, b = -1e9;
   for (const el of textEl.children) { const rg = document.createRange(); rg.selectNodeContents(el); const q = rg.getBoundingClientRect(); if (!q.width) continue;
