@@ -53,3 +53,40 @@ export function textBox(host, textEl) {
     l = Math.min(l, q.left); r = Math.max(r, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom); }
   return l < r ? { left: l - hr.left, right: r - hr.left, top: t - hr.top, bottom: b - hr.top } : null;
 }
+
+// ---- Phone video (owner, 2026-12-31): phones play a pre-rendered 12 s loop instead of the live scene ----
+// Rendered by docs/tools/hero3d-video.mjs from scene.js ?video=1 (t = 7 -> 19 s). The frame is the phone layout at a
+// reference width of 390 css px, scaled up to VIDEO.w: it starts `top` ref px above .hx3-stage and runs to the hero bottom.
+// pins: where each label anchor lands, as fractions of the frame (from __hero.pinFractions() at t = 7; re-copy after
+// moving a station or anchor). bg: the phone hero box at 390 px (style.css .pg-home .hx3 background), baked into the frame.
+export const VIDEO = {
+  w: 1080, h: 1080, refW: 390, top: -56,   // 1080 px: sharp on 3x phones at 390 css px, still ~1 MB
+  src: 'assets/video/hero3d-phone.mp4', poster: 'assets/video/hero3d-phone-poster.webp',
+  bg: { heroH: 761.6, stageTop: 428.3, fade: 48 },
+  pins: [
+    { label: 'Coilcoat', sub: 'Protects the coil', slug: 'coilcoat', fx: 0.4414, fy: 0.5112 },
+    { label: 'Ramming mass', sub: 'Silica and premix', slug: 'silica-ramming-mass', fx: 0.1034, fy: 0.6964 },
+    { label: 'Castables', sub: 'Coilcoat and Ashheat', slug: 'ashheat-castables', fx: 0.8694, fy: 0.6429 },
+    { label: 'Carbon additives', sub: 'CPC, carburizer, graphite', slug: 'calcined-petroleum-coke', fx: 0.8835, fy: 0.165 },
+  ],
+};
+// Camera framing for the video frame (video px): the stacked solve() at the reference width, scaled to VIDEO.w.
+export function videoFrame() {
+  const k = VIDEO.w / VIDEO.refW, refH = VIDEO.h / k;
+  const f = solve(VIDEO.refW, refH, null, 0, { top: -VIDEO.top, height: refH + VIDEO.top });
+  return { pxu: f.pxu * k, Fx: f.Fx * k, Fy: f.Fy * k, mode: 'video' };
+}
+// The phone hero background as a texture for the frame: radial-gradient(ellipse 72% 78% at 64% 56%, #FFE9C9 0%,
+// #FFF4E6 46%, #FFFFFF 84%) over the whole hero box, then the .hx3::after white fade over the last 48 px.
+export function videoBackground(THREE) {
+  const k = VIDEO.w / VIDEO.refW, { heroH, stageTop, fade } = VIDEO.bg, W = VIDEO.refW, y0 = stageTop + VIDEO.top;
+  const c = document.createElement('canvas'); c.width = VIDEO.w; c.height = VIDEO.h; const g = c.getContext('2d');
+  g.scale(k, k); g.translate(0, -y0);
+  g.fillStyle = '#FFFFFF'; g.fillRect(0, y0, W, heroH);
+  g.save(); g.translate(0.64 * W, 0.56 * heroH); g.scale(0.72 * W, 0.78 * heroH);
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, 1); r.addColorStop(0, '#FFE9C9'); r.addColorStop(0.46, '#FFF4E6'); r.addColorStop(0.84, '#FFFFFF'); r.addColorStop(1, '#FFFFFF');
+  g.fillStyle = r; g.fillRect(-2, -2, 4, 4); g.restore();
+  const l = g.createLinearGradient(0, heroH - fade, 0, heroH); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(1, '#FFFFFF');
+  g.fillStyle = l; g.fillRect(0, heroH - fade, W, fade + y0 + VIDEO.h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}

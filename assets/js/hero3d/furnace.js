@@ -1,9 +1,10 @@
 // The hero object: a cutaway induction furnace whose wall layers are Balaji Udyog's products.
 // Outside in: steel shell + yoke > copper induction coil > Coilcoat > ramming-mass lining > molten steel.
 // Top collar and spout are castable. The cut wedge faces the isometric camera (azimuth 45°).
-import { THREE, C, clay, rbox, cyl, sphere, torus, lathe, group, canvasTex, easeOutCubic, clamp01 } from './kit.js?v=7daeb58d';
+import { THREE, C, clay, rbox, cyl, sphere, torus, lathe, group, canvasTex, easeOutCubic, clamp01 } from './kit.js?v=0a54e15e';
 
 const D2R = Math.PI / 180;
+const W12 = Math.PI * 2 / 12;                // angular frequency of one cycle per 12 s
 // Lathe angle φ: point = (r sin φ, y, r cos φ). Camera direction (+x,+z) is φ = 45°.
 const CUT = 104 * D2R;                       // width of the removed wedge
 const TH0 = 45 * D2R + CUT / 2;              // lathe starts at the far edge of the cut...
@@ -192,7 +193,8 @@ export function build(ctx) {
     const fill = easeOutCubic(ctx.intro01(1.1, 1.0, t));
     meltG.visible = fill > 0.01;
     meltG.scale.y = Math.max(0.01, fill); meltG.position.y = (1 - fill) * Y_FLOOR * 0; // scale from y=0 keeps the floor in place
-    const breathe = ctx.reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * 2.2);
+    // every loop below has a period that divides 12 s (the phone video is a seamless 12 s loop, scene.js ?video=1)
+    const breathe = ctx.reduce ? 0.5 : 0.5 + 0.5 * Math.sin(t * W12 * 4);          // 3 s
     ctx.heat = breathe * fill;   // drives the warm light behind the headline (--heat)
     mMeltTop.emissiveIntensity = (1.35 + 0.45 * breathe) * fill;
     mMelt.emissiveIntensity = mMeltCap.emissiveIntensity = (0.85 + 0.25 * breathe) * fill;
@@ -200,9 +202,9 @@ export function build(ctx) {
     halo.material.opacity = (0.32 + 0.14 * breathe) * fill;
     halo.scale.setScalar(2.2 + 0.3 * breathe);
     // ripples expand and fade
-    ripples.forEach((r, i) => { const ph = ctx.reduce ? .4 : ((t * 0.45 + i / 3) % 1); r.scale.setScalar(0.6 + ph * 2.6); r.material.opacity = 0.6 * (1 - ph) * fill; });
+    ripples.forEach((r, i) => { const ph = ctx.reduce ? .4 : ((t * 5 / 12 + i / 3) % 1); r.scale.setScalar(0.6 + ph * 2.6); r.material.opacity = 0.6 * (1 - ph) * fill; });
     // induction current: a glow that travels up the coil
-    coilMats.forEach((m, i) => { m.emissiveIntensity = ctx.reduce ? 0.15 : 0.05 + 0.55 * Math.pow(Math.max(0, Math.sin(t * 3.2 - i * 0.55)), 6); });
+    coilMats.forEach((m, i) => { m.emissiveIntensity = ctx.reduce ? 0.15 : 0.05 + 0.55 * Math.pow(Math.max(0, Math.sin(t * W12 * 6 - i * 0.55)), 6); });
   }
   return { group: root, update, anchors };
 }

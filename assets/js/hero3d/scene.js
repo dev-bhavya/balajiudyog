@@ -2,8 +2,8 @@
 // Modules (furnace.js, people.js, props.js, fx.js) each export build(ctx) -> { group, update(t, dt), anchors? }.
 // Coordinates: y up, island top at y=0, island spans x,z in [-6.5, 6.5]. Camera looks from +x,+y,+z (isometric),
 // so on screen: +x goes right-down, +z goes left-down, -z goes right-up, -x goes left-up (kept clear for the headline).
-import { THREE, C, clay, rbox, canvasTex, clamp01, easeOutBack, easeOutCubic } from './kit.js?v=7daeb58d';
-import { solve, textBox, stageBox } from './frame.js?v=7daeb58d';
+import { THREE, C, clay, rbox, canvasTex, clamp01, easeOutBack, easeOutCubic } from './kit.js?v=0a54e15e';
+import { solve, textBox, stageBox, VIDEO, videoFrame, videoBackground } from './frame.js?v=0a54e15e';
 
 const host = document.querySelector('[data-hero3d]');
 const canvas = host.querySelector('canvas');
@@ -12,16 +12,22 @@ const textEl = host.querySelector('.hx3-t');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const params = new URLSearchParams(location.search);
 const POSTER_MODE = params.has('poster');          // renders the still used as the loading poster (docs/HANDOFF.md)
+// ?video=1 renders the phone video frames (docs/tools/hero3d-video.mjs): fixed VIDEO.w x VIDEO.h frame at DPR 1,
+// phone framing, the phone hero background baked in, no labels, no camera drift. Phones play that video instead of this scene.
+const VIDEO_MODE = params.has('video');
+const OFFLINE = POSTER_MODE || VIDEO_MODE;          // frames rendered for files, not for a visitor: full quality, no throttles
 const SETTLED_T = 7;                                // a moment after the intro: poster and repeat visits start here
 const fine = matchMedia('(pointer: fine)').matches;
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setPixelRatio(VIDEO_MODE ? 1 : Math.min(devicePixelRatio, 1.75));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// shadows are redrawn every 2nd rendered frame (tick), not every frame: the shadow pass is a big share of the GPU time
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
 
 const scene = new THREE.Scene();
 
@@ -29,7 +35,7 @@ const scene = new THREE.Scene();
 scene.add(new THREE.HemisphereLight('#FFF4E4', '#C6D5EA', 1.55));
 const key = new THREE.DirectionalLight('#FFF1DC', 2.4);
 key.position.set(7, 14, 9); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
+key.shadow.mapSize.setScalar(VIDEO_MODE ? 2048 : 1024);   // 1024 live (and in the poster, so the swap matches); the video is offline
 Object.assign(key.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 });
 key.shadow.radius = 5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
 scene.add(key);
@@ -47,6 +53,14 @@ const SY = (-(P_FURN.x - target.x) + 2 * (P_FURN.y - target.y) - (P_FURN.z - tar
 let F = { pxu: 60, Fx: 0, Fy: 0 }, W = 1, H = 1, textR = null, scrollP = 0;
 const measureText = () => textBox(host, textEl);
 function layout() {
+  if (VIDEO_MODE) {
+    W = VIDEO.w; H = VIDEO.h; renderer.setSize(W, H, false);
+    // the frame sits alone in the top-left corner of the page, above everything (outside the hero's stacking context),
+    // so the capture clip is exactly the canvas
+    if (canvas.parentNode !== document.body) document.body.appendChild(canvas);
+    Object.assign(canvas.style, { position: 'fixed', left: '0', top: '0', width: W + 'px', height: H + 'px', zIndex: '2147483647', opacity: '1', transform: 'none', transition: 'none' });
+    F = videoFrame(); frameCamera(); return;
+  }
   W = host.clientWidth; H = host.clientHeight;
   renderer.setSize(W, H, false);
   textR = measureText();
@@ -63,7 +77,7 @@ function frameCamera() {
   cam.updateProjectionMatrix();
 }
 function placeCamera(t) {
-  const drift = reduce ? 0 : Math.sin(t * 0.12) * 0.035;
+  const drift = reduce || VIDEO_MODE ? 0 : Math.sin(t * 0.12) * 0.035;   // no drift in the video: its labels are fixed HTML
   const az = base.az + drift + pointer.sx * 0.05, el = base.el + pointer.sy * 0.03;
   const d = 30;
   cam.position.set(target.x + d * Math.cos(el) * Math.sin(az), target.y + d * Math.sin(el), target.z + d * Math.cos(el) * Math.cos(az));
@@ -88,6 +102,8 @@ const lineMat = clay('#F3C84B', { rough: 0.7 });
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.012, d), lineMat); m.position.set(x + 0.5, 0.008, z); m.receiveShadow = true; island.add(m);
 });
 scene.add(island);
+// video: the phone hero background (style.css .pg-home .hx3 gradient + bottom white fade) is baked in, so the opaque video blends into the page
+if (VIDEO_MODE) scene.background = videoBackground(THREE);
 
 // ---- shared context for modules ----
 const ctx = {
@@ -108,7 +124,7 @@ const ctx = {
 
 const parts = [];
 async function load(name) {
-  try { const m = await import(`./${name}.js?v=7daeb58d`); const p = m.build(ctx); if (p) { parts.push(p); if (p.group) scene.add(p.group); (p.anchors || []).forEach(a => ctx.anchors.push(a)); } }
+  try { const m = await import(`./${name}.js?v=0a54e15e`); const p = m.build(ctx); if (p) { parts.push(p); if (p.group) scene.add(p.group); (p.anchors || []).forEach(a => ctx.anchors.push(a)); } }
   catch (e) { console.warn('[hero3d] module', name, 'not loaded:', e.message); }
 }
 
@@ -143,24 +159,41 @@ function placePins(t) {
   });
 }
 
+// ---- stay out of the way of input (desktop) ----
+// While a pointer button or key is down, and for 250 ms after, no frame is rendered: the click, menu or page change gets
+// the CPU and GPU. Devices with <= 4 cores render at most 30 frames a second.
+let inputUntil = 0;
+const MIN_FRAME = (navigator.hardwareConcurrency || 8) <= 4 ? 1000 / 30 - 2 : 0;
+// held: paused up to 1.5 s (a release outside the window can't leave it stuck); released: 250 ms more
+const inputOn = () => { inputUntil = performance.now() + 1500; }, inputOff = () => { inputUntil = performance.now() + 250; };
+if (!OFFLINE) {
+  document.addEventListener('pointerdown', inputOn, { capture: true, passive: true }); document.addEventListener('keydown', inputOn, { capture: true, passive: true });
+  ['pointerup', 'pointercancel', 'keyup'].forEach(ev => document.addEventListener(ev, inputOff, { capture: true, passive: true }));
+  addEventListener('blur', inputOff);
+}
+
 // ---- loop ----
-let last = performance.now(), running = true, tOverride = null, clock0 = performance.now(), frameN = 0;
+let last = performance.now(), running = true, tOverride = null, clock0 = performance.now(), frameN = 0, lastDraw = -1e9;
 function tick(now) {
+  const frozen = tOverride !== null;
+  if (!frozen && !reduce && (now < inputUntil || now - lastDraw < MIN_FRAME)) { if (running) requestAnimationFrame(tick); return; }
+  lastDraw = now;
   const t = tOverride ?? (now - clock0) / 1000, dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
   pointer.sx += (pointer.x - pointer.sx) * 0.05; pointer.sy += (pointer.y - pointer.sy) * 0.05;
   floorMat.opacity = ctx.intro01(0, 0.7, t);
   parts.forEach(p => p.update && p.update(t, dt));
   if (scrollP !== lastScrollP) { lastScrollP = scrollP; frameCamera(); }
-  placeCamera(t); renderer.render(scene, cam); placePins(t);
+  if (frozen || reduce || OFFLINE || (frameN & 1) === 0) renderer.shadowMap.needsUpdate = true;
+  placeCamera(t); renderer.render(scene, cam); if (!VIDEO_MODE) placePins(t);
   // CSS hooks: --heat (melt glow, lights the headline), --px/--py (shared parallax). Every 2nd frame is plenty.
-  if ((frameN++ & 1) === 0) {
+  if ((frameN++ & 1) === 0 && !VIDEO_MODE) {
     host.style.setProperty('--heat', (ctx.heat ?? 0.5).toFixed(3));
     if (fine) { host.style.setProperty('--px', pointer.sx.toFixed(3)); host.style.setProperty('--py', pointer.sy.toFixed(3)); }
   }
   if (running && !reduce && tOverride === null) requestAnimationFrame(tick);
 }
 
-addEventListener('resize', () => { layout(); onScroll(); });
+addEventListener('resize', () => { layout(); if (!VIDEO_MODE) onScroll(); });
 // Scroll hand-off: the canvas and pins drift up at 0.6x, the camera eases back, pins fade (owner choice 2026-12-30).
 let lastScrollP = 0;
 function onScroll() {
@@ -173,7 +206,7 @@ function onScroll() {
   labelsEl.style.opacity = (1 - clamp01(scrollP / 0.3)).toFixed(3);
   host.style.setProperty('--sp', scrollP.toFixed(3));
 }
-if (!POSTER_MODE) addEventListener('scroll', onScroll, { passive: true });
+if (!OFFLINE) addEventListener('scroll', onScroll, { passive: true });
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); running = false; host.dispatchEvent(new CustomEvent('hero3d:lost')); });
 if (fine) host.addEventListener('pointermove', e => { const r = host.getBoundingClientRect(); pointer.x = (e.clientX - r.left) / r.width * 2 - 1; pointer.y = (e.clientY - r.top) / r.height * 2 - 1; });
 host.addEventListener('pointerleave', () => { pointer.x = pointer.y = 0; });
@@ -182,16 +215,19 @@ document.addEventListener('visibilitychange', () => { const was = running; runni
 
 // re-render once textures (bag prints) finish loading: needed for reduced motion and frozen frames
 THREE.DefaultLoadingManager.onLoad = () => { if (reduce) tick(performance.now() + 1e7); else if (tOverride !== null) tick(performance.now()); };
-layout(); onScroll();
+layout(); if (!VIDEO_MODE) onScroll();
 await Promise.all(['furnace', 'props', 'people', 'fx'].map(load));
-makePins();
+if (!VIDEO_MODE) makePins();
 if (POSTER_MODE) document.documentElement.classList.add('hx-poster');
 // intro (first visit in the session and the scene was quick to load) or straight to the finished scene
-const mode = POSTER_MODE ? 'poster' : (window.HERO3D?.decide?.() ?? 'intro');
+const mode = POSTER_MODE ? 'poster' : VIDEO_MODE ? 'video' : (window.HERO3D?.decide?.() ?? 'intro');
 clock0 = performance.now() - (mode === 'intro' ? 0 : SETTLED_T * 1000);
 // screenshot hook: window.__hero.at(seconds) renders one frozen frame at that time
-window.__hero = { scene, parts, mode, at(t) { tOverride = t; tick(performance.now()); return t; }, ready: true };
-if (POSTER_MODE) window.__hero.at(SETTLED_T);
+window.__hero = { scene, parts, mode, at(t) { tOverride = t; tick(performance.now()); return t; }, ready: true,
+  // video mode: where each label anchor lands, as fractions of the frame (copied into VIDEO.pins in frame.js)
+  pinFractions() { placeCamera(tOverride ?? 7); cam.updateMatrixWorld(); const v = new THREE.Vector3();
+    return ctx.anchors.map(a => { v.copy(a.pos).project(cam); return { label: a.label, sub: a.sub, slug: a.slug, fx: +((v.x + 1) / 2).toFixed(4), fy: +((1 - v.y) / 2).toFixed(4) }; }); } };
+if (OFFLINE) window.__hero.at(SETTLED_T);
 else if (params.has('t')) window.__hero.at(+params.get('t'));
 else requestAnimationFrame(tick);
 if (reduce) tick(performance.now() + 1e7);

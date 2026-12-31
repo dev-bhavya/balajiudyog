@@ -107,3 +107,42 @@
     });
   });
 })();
+
+/* ---- Faster page changes (owner, 2026-12-31) ----
+   1. Tap on a link to another page of the site: show the progress bar at once (html.is-leaving, CSS).
+   2. Fetch ahead: Chrome/Edge prerender via <script type="speculationrules"> (in the page head).
+      Other browsers (Safari): warm the cache when a finger or mouse lands on a link, and fetch the
+      main nav pages once when the browser is idle. Skipped on Save-Data / 2G. */
+(function () {
+  'use strict';
+  var root = document.documentElement, done = {};
+  var conn = navigator.connection || {};
+  var light = conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+  var spec = window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules');
+  var canPrefetch = (function () { try { return document.createElement('link').relList.supports('prefetch'); } catch (e) { return false; } })();
+  function sitePage(a) {
+    if (!a || !a.href || a.target === '_blank' || a.hasAttribute('download')) return null;
+    var u; try { u = new URL(a.href, location.href); } catch (e) { return null; }
+    if (u.origin !== location.origin || !/^https?:$/.test(u.protocol)) return null;
+    if (/\.(pdf|webp|png|jpe?g|svg|zip)$/i.test(u.pathname)) return null;
+    if (u.pathname === location.pathname && u.search === location.search) return null; // same page / #anchor
+    return u;
+  }
+  function warm(u) {
+    var k = u.pathname + u.search; if (done[k] || light || spec) return; done[k] = 1;
+    if (canPrefetch) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l); }
+    else { try { fetch(u.href, { credentials: 'same-origin', priority: 'low' }).catch(function () {}); } catch (e) {} }
+  }
+  function intent(e) { var u = sitePage(e.target.closest && e.target.closest('a')); if (u) warm(u); }
+  document.addEventListener('touchstart', intent, { passive: true, capture: true });
+  document.addEventListener('mouseover', intent, { passive: true, capture: true });
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (sitePage(e.target.closest && e.target.closest('a'))) root.classList.add('is-leaving');
+  });
+  // back/forward cache: the page comes back exactly as it was left, so clear the bar
+  addEventListener('pageshow', function () { root.classList.remove('is-leaving'); });
+  // idle: fetch the main nav pages once so the first menu tap is instant
+  var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
+  addEventListener('load', function () { idle(function () { [].forEach.call(document.querySelectorAll('.nav a'), function (a) { var u = sitePage(a); if (u) warm(u); }); }); });
+})();

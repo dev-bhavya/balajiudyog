@@ -2,9 +2,10 @@
 // the coil power cabinet, the dispatch truck, an overhead crane with a swinging ladle, and small floor details.
 // Built only from kit.js so it matches the rest of the toy-clay world. build(ctx) -> { group, update, anchors }.
 // Island: rounded rectangle 12.6 x 11.8 (corner r 2.7); props stay inside x in [-5.9,5.9], z in [-5.5,5.5].
-import { THREE, C, clay, rbox, cyl, sphere, capsule, torus, lathe, canvasTex, clamp01, easeOutCubic, easeInOut, lerp } from './kit.js?v=7daeb58d';
+import { THREE, C, clay, rbox, cyl, sphere, capsule, torus, lathe, canvasTex, clamp01, easeOutCubic, easeInOut, lerp } from './kit.js?v=0a54e15e';
 
 const PI = Math.PI;
+const W12 = PI * 2 / 12;   // one cycle per 12 s: every loop here repeats within 12 s (seamless phone video, scene.js ?video=1)
 const UP = new THREE.Vector3(0, 1, 0);
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const shade = m => { m.castShadow = true; m.receiveShadow = true; return m; };
@@ -309,13 +310,13 @@ export function build(ctx) {
   function drawScreen(T) {
     const g = scrTex.image.getContext('2d'), w = 256, h = 160;
     g.fillStyle = '#0D2233'; g.fillRect(0, 0, w, h);
-    const pw = Math.round(80 + 6 * Math.sin(T * 0.9) + 3 * Math.sin(T * 2.3));
+    const pw = Math.round(80 + 6 * Math.sin(T * W12 * 2) + 3 * Math.sin(T * W12 * 4));
     g.textBaseline = 'top'; g.textAlign = 'left'; g.fillStyle = '#7FB7E6'; g.font = '700 17px Arial, sans-serif'; g.fillText('COIL POWER', 12, 10);
     g.textAlign = 'right'; g.fillStyle = '#CFE6F7'; g.fillText(pw + '%', w - 12, 10);
-    g.textAlign = 'left'; g.fillStyle = '#FFC53D'; g.font = '800 44px Arial, sans-serif'; g.fillText((1640 + Math.round(8 * Math.sin(T * 0.4))) + '°C', 12, 34);
+    g.textAlign = 'left'; g.fillStyle = '#FFC53D'; g.font = '800 44px Arial, sans-serif'; g.fillText((1640 + Math.round(8 * Math.sin(T * W12))) + '°C', 12, 34);
     g.fillStyle = '#1F3B52'; g.fillRect(12, 90, w - 24, 14); g.fillStyle = '#4CD98A'; g.fillRect(12, 90, (w - 24) * pw / 100, 14);
     g.strokeStyle = '#4CD98A'; g.lineWidth = 3; g.beginPath();
-    for (let i = 0; i <= 30; i++) { const x = 12 + i * (w - 24) / 30, tt = T - (30 - i) * 0.2, y = 146 - 26 * (0.5 + 0.32 * Math.sin(tt * 0.9) + 0.16 * Math.sin(tt * 2.3)); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+    for (let i = 0; i <= 30; i++) { const x = 12 + i * (w - 24) / 30, tt = T - (30 - i) * 0.2, y = 146 - 26 * (0.5 + 0.32 * Math.sin(tt * W12 * 2) + 0.16 * Math.sin(tt * W12 * 4)); i ? g.lineTo(x, y) : g.moveTo(x, y); }
     g.stroke(); scrTex.needsUpdate = true;
   }
   drawScreen(0);
@@ -333,7 +334,7 @@ export function build(ctx) {
     const col = ch === 'g' ? C.ledGreen : ch === 'a' ? C.ledAmber : C.ledRed;
     const m = new THREE.Mesh(ledGeo, clay(col, { emissive: col, ei: 1.4, unique: true, rough: 0.3 }));
     m.position.set(0.32 - 0.18 + c * 0.09, 1.32 - r * 0.1, 0.337); cab.add(m);
-    leds.push({ m, ch, ph: rnd() * 6.28, sp: 0.6 + rnd() * 2.2 });
+    leds.push({ m, ch, ph: rnd() * 6.28, sp: W12 * Math.max(1, Math.round((0.6 + rnd() * 2.2) / W12)) }); // n cycles per 12 s (video loop)
   }));
   // emergency stop: yellow plate + red mushroom
   cab.add(put(cy(0.12, 0.12, 0.02, C.sun, { seg: 24 }), 0.32, 0.72, 0.315, PI / 2));
@@ -541,27 +542,27 @@ export function build(ctx) {
     // control cabinet: LEDs, beacon, screen readout
     leds.forEach(l => {
       const s = Math.sin(T * l.sp + l.ph);
-      const on = l.ch === 'g' ? s > -0.85 : l.ch === 'a' ? Math.sin(T * 4.2 + l.ph) > 0 : s > 0.2;
+      const on = l.ch === 'g' ? s > -0.85 : l.ch === 'a' ? Math.sin(T * W12 * 8 + l.ph) > 0 : s > 0.2;
       l.m.material.emissiveIntensity = on ? 1.5 : 0.06;
     });
-    beaconMat.emissiveIntensity = 0.4 + 1.2 * Math.pow(0.5 + 0.5 * Math.sin(T * 5), 3);
-    const sk = Math.floor(T * 5); if (sk !== lastScr) { lastScr = sk; drawScreen(T); }
+    beaconMat.emissiveIntensity = 0.4 + 1.2 * Math.pow(0.5 + 0.5 * Math.sin(T * W12 * 10), 3);
+    const sk = Math.floor(T * 5); if (sk !== lastScr) { lastScr = sk; drawScreen(sk / 5); } // 5 redraws/s, sampled on the grid so the video loops
     // carbon sliding down the chute
-    flowTex.offset.x = -T * 0.55;
+    flowTex.offset.x = -T * 7 / 12;
     // crane: trolley travel, ladle swing from acceleration + a little free sway
     const u = trolleyU(T), h = 0.08, acc = (trolleyU(T + h) - 2 * u + trolleyU(T - h)) / (h * h);
     trolley.position.x = u;
-    hang.rotation.z = Math.max(-0.2, Math.min(0.2, acc * 0.07)) + (ctx.reduce ? 0 : 0.03 * Math.sin(T * 1.9));
-    hang.rotation.x = ctx.reduce ? 0 : 0.025 * Math.sin(T * 1.3 + 1);
+    hang.rotation.z = Math.max(-0.2, Math.min(0.2, acc * 0.07)) + (ctx.reduce ? 0 : 0.03 * Math.sin(T * W12 * 4));
+    hang.rotation.x = ctx.reduce ? 0 : 0.025 * Math.sin(T * W12 * 2 + 1);
     // truck: reverses in from off-island (ease-out), then idles
     const p = ctx.intro01(1.4, 1.2, t), e = easeOutCubic(p), X0 = TRX + 10.5;
     truck.visible = p > 0; truck.position.x = lerp(X0, TRX, e);
     const spin = (X0 - truck.position.x) / WR; wheels.forEach(w => { w.rotation.z = spin; });
     const since = t - 2.6, nod = ctx.reduce || since < 0 ? 0 : 0.035 * Math.exp(-since * 3.5) * Math.sin(since * 11);
-    tBody.position.y = ctx.reduce ? 0 : 0.006 * Math.sin(T * 21) + 0.003 * Math.sin(T * 13.7);
+    tBody.position.y = ctx.reduce ? 0 : 0.006 * Math.sin(T * W12 * 40) + 0.003 * Math.sin(T * W12 * 26);
     tBody.rotation.z = nod + (p < 1 ? -0.02 * (1 - e) : 0);
     puffs.forEach((pf, i) => {
-      const ph = ((T * 0.8 + i / 3) % 1 + 1) % 1;
+      const ph = ((T * 10 / 12 + i / 3) % 1 + 1) % 1;
       pf.visible = !ctx.reduce;
       pf.position.set(0.32 - ph * 0.25, 1.66 + ph * 0.55 + tBody.position.y, -0.38 - ph * 0.05); pf.scale.setScalar(0.04 + 0.11 * ph);
       pf.material.opacity = 0.45 * (1 - ph) * Math.min(1, ph * 6);

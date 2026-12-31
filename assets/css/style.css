@@ -1,5 +1,12 @@
 /* ── Google Font ── */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:ital,wght@0,400..800;1,500..600&family=Instrument+Serif:ital@1&display=swap');
+/* Fonts, self-hosted (owner, 2026-12-31: no third-party request before first paint). Latin subsets from Google Fonts, all SIL OFL 1.1
+   (site/assets/fonts/OFL.txt). Archivo is cut to the wordmark letters only (BALAJI UDYOG). */
+@font-face {font-family: 'Archivo'; font-style: normal; font-weight: 600 800; font-stretch: 100% 125%; font-display: swap; src: url(../fonts/archivo-normal.woff2) format('woff2');}
+@font-face {font-family: 'DM Sans'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/dmsans-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'DM Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(../fonts/dmsans-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/instrumentserif-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Montserrat'; font-style: italic; font-weight: 500 600; font-display: swap; src: url(../fonts/montserrat-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family: 'Montserrat'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/montserrat-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 
 :root{
   --k:#E67300;--kd:#C85F00;--kdd:#9E4A00;
@@ -1352,4 +1359,59 @@ html.hx-poster .hx3::before,html.hx-poster .hx3::after{display:none}
   .hx3-stage{display:block;height:min(calc(67vw + 72px),620px)}
   .hx3::after{height:48px}
   .hx3::before{width:100%;background:radial-gradient(ellipse 90% 30% at 40% 18%,rgba(255,252,246,.92) 0%,rgba(255,247,235,.7) 50%,rgba(255,228,190,0) 80%)}
+}
+/* ===== INTERACTION AND SPEED (owner, 2026-12-31: taps felt slow, no feedback, page changes abrupt) ===== */
+/* D. phones: no backdrop blur (one of the most expensive effects on phone GPUs; these panels are near-opaque anyway) */
+@media (max-width:860px),(pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root{--glass-bg:rgba(255,255,255,.96)}
+  .nav{background:#1B1F25!important}
+}
+/* hover-only effects must not stick after a tap on touch screens */
+@media (hover:none){
+  .feat:hover,.about-feat:hover,.steps li:hover,.pc:hover,.mii:hover,.card:hover{transform:none}
+  .btn:hover{transform:none}
+}
+/* E. press feedback: every control answers the finger at once (transform + colour, no layout work) */
+a,button,label,summary,[role=tab],input[type=submit]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.hdr-call,.mt-l,.qf-chip span,.qf-seg label,.hx-pin-t,.pc,.cc,summary,[role=tab]{transition:transform .16s cubic-bezier(.2,.7,.2,1),background-color .16s,box-shadow .16s,border-color .16s,color .16s,opacity .16s}
+.btn:active,.hdr-call:active,.mt-l:active,.qf-chip:active span,.qf-seg label:active,.hx-pin:active .hx-pin-t{transform:scale(.95)!important;transition-duration:.07s}
+.btn:active{box-shadow:0 1px 3px rgba(0,0,0,.18)!important;filter:brightness(.94)}
+.pc:active,.cc:active{transform:scale(.985)!important;transition-duration:.07s}
+summary:active,[role=tab]:active{transform:scale(.99);background-color:rgba(194,72,16,.06)}
+a:not(.btn):not(.pc):not(.cc):not(.logo):not(.hx-pin):active{opacity:.6;transition:opacity .07s}
+.nav a{transition:background-color .16s,color .16s,transform .16s}
+.nav a:active{background:rgba(255,255,255,.12)!important;transform:scale(.97);opacity:1!important}
+/* hamburger: the three lines morph into an X; the menu fades and drops in, items follow one by one */
+.mt-l span{transition:background-color .15s}
+.mt-l span::before,.mt-l span::after{transition:top .18s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1) .05s}
+.mt:checked+.mt-l span{background:transparent!important}
+.mt:checked+.mt-l span::before{top:0;transform:rotate(45deg)}
+.mt:checked+.mt-l span::after{top:0;transform:rotate(-45deg)}
+@media(max-width:860px){
+  .nav{display:flex!important;visibility:hidden;opacity:0;transform:translateY(-8px) scale(.98);transform-origin:top right;pointer-events:none;
+    transition:opacity .18s ease,transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s}
+  .mt:checked~.nav{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .18s ease,transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  .nav a{opacity:0;transform:translateY(-4px)}
+  .mt:checked~.nav a{opacity:1;transform:none;transition:opacity .2s ease,transform .24s cubic-bezier(.2,.8,.2,1),background-color .16s}
+  .mt:checked~.nav a:nth-child(2){transition-delay:.03s}.mt:checked~.nav a:nth-child(3){transition-delay:.06s}.mt:checked~.nav a:nth-child(4){transition-delay:.09s}
+  .mt:checked~.nav a:nth-child(5){transition-delay:.12s}.mt:checked~.nav a:nth-child(6){transition-delay:.15s}
+}
+/* F. page changes: the navbar and call bar stay still, the page content cross-fades and rises (Chrome/Edge 126+, Safari 18.2+) */
+@view-transition{navigation:auto}
+.hdr{view-transition-name:site-header}
+.sticky{view-transition-name:call-bar}
+::view-transition-old(root){animation:vt-out .14s ease both}
+::view-transition-new(root){animation:vt-in .28s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(site-header),::view-transition-group(call-bar){animation-duration:0s}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+/* instant "something is happening" bar while the next page loads */
+html.is-leaving body::after{content:"";position:fixed;left:0;top:0;right:0;height:3px;z-index:200;pointer-events:none;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#C2301A,#F26A1B,#FF9933,#FFC53D);animation:leave-bar 2.4s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes leave-bar{to{transform:scaleX(.9)}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  .nav,.nav a,.mt-l span::before,.mt-l span::after{transition:none!important}
+  html.is-leaving body::after{animation:none;transform:scaleX(.6)}
 }

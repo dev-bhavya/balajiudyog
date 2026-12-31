@@ -1,9 +1,10 @@
 // Workers for the 3D hero diorama: five chibi "clay" foundry workers in hard hats and hi-vis vests,
 // each with a small looping job around the furnace. makeWorker() builds one rig (pivots at hips,
 // shoulders, elbows and neck); hands are placed with a small two-bone IK so they stay on their tools.
-import { THREE, C, clay, rbox, cyl, group, at, canvasTex, clamp01 } from './kit.js?v=7daeb58d';
+import { THREE, C, clay, rbox, cyl, group, at, canvasTex, clamp01 } from './kit.js?v=0a54e15e';
 
 const TAU = Math.PI * 2;
+const W12 = TAU / 12;   // one cycle per 12 s: every job loop divides 12 s so the phone video loops seamlessly (scene.js ?video=1)
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const smooth = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 // 0..1..0 bump inside [a, b] of a looping phase, with soft ramps of width w
@@ -265,12 +266,13 @@ export function build(ctx) {
   const bag = makeBag(); bag.position.set(-0.27, 0.53, -0.01); bag.rotation.set(0, 0, -0.2); carrier.parts.torso.add(bag); carrier.parts.tool = bag;
   const hAB = headingTo(A, B), LEN = A.distanceTo(B);
   add(carrier, A.x, A.z, hAB, (p, t) => {
-    const W = 3.8, T = 0.9, P = 2 * (W + T), ph = ((t % P) + P) % P;
+    // walk W, stand H (drop / pick up the bag), turn T, and back: 2 * (3.8 + 1.3 + 0.9) = 12 s
+    const W = 3.8, H = 1.3, T = 0.9, P = 2 * (W + H + T), ph = ((t % P) + P) % P;
     let s, heading, phi, amp;            // s: 0 at A, 1 at B; phi: gait phase in cycles
-    if (ph < W) { const u = ph / W; s = 0.5 - 0.5 * Math.cos(Math.PI * u); heading = hAB; phi = s * 4; amp = Math.sqrt(Math.sin(Math.PI * u)); }
-    else if (ph < W + T) { const k = (ph - W) / T; s = 1; heading = hAB + Math.PI * smooth(k); phi = 4 + k; amp = 0.45 * Math.sin(Math.PI * k); }
-    else if (ph < 2 * W + T) { const u = (ph - W - T) / W; s = 0.5 + 0.5 * Math.cos(Math.PI * u); heading = hAB + Math.PI; phi = 5 + (1 - s) * 4; amp = Math.sqrt(Math.sin(Math.PI * u)); }
-    else { const k = (ph - 2 * W - T) / T; s = 0; heading = hAB + Math.PI + Math.PI * smooth(k); phi = 9 + k; amp = 0.45 * Math.sin(Math.PI * k); }
+    const leg = ph < P / 2 ? 0 : 1, q = ph - leg * P / 2, h0 = hAB + leg * Math.PI;
+    if (q < W) { const u = q / W; s = 0.5 - 0.5 * Math.cos(Math.PI * u); phi = leg * 5 + s * 4; if (leg) s = 1 - s; heading = h0; amp = Math.sqrt(Math.sin(Math.PI * u)); }
+    else if (q < W + H) { s = 1 - leg; heading = h0; phi = leg * 5 + 4; amp = 0; }
+    else { const k = (q - W - H) / T; s = 1 - leg; heading = h0 + Math.PI * smooth(k); phi = leg * 5 + 4 + k; amp = 0.45 * Math.sin(Math.PI * k); }
     const f = Math.sin(phi * TAU);
     p.root.position.x = A.x + (B.x - A.x) * s; p.root.position.z = A.z + (B.z - A.z) * s; p.root.rotation.y = heading;
     p.legL.rotation.x = 0.5 * amp * f; p.legR.rotation.x = -0.5 * amp * f;
@@ -289,7 +291,7 @@ export function build(ctx) {
   const mixer = makeWorker({ hat: 'white', skin: '#B97A50', gloves: true });
   const paddle = makePaddle(); mixer.parts.rig.add(paddle); mixer.parts.tool = paddle;
   add(mixer, mPos.x, mPos.z, headingTo(mPos, tub), (p, t) => {
-    const th = t * TAU / 2.3;
+    const th = t * W12 * 5;           // 2.4 s per stir
     const c = Math.cos(th), s = Math.sin(th);
     p.torso.rotation.set(0.24 + 0.05 * s, 0.12 * c, 0.03 * c);
     p.head.rotation.set(-0.12 + 0.04 * s, -0.08 * c, 0);
@@ -306,9 +308,9 @@ export function build(ctx) {
   const shovel = makeShovel(); carbonW.parts.rig.add(shovel); carbonW.parts.tool = shovel;
   const cPos = pt('hopper', 3.4, -4.0).add(V3(-1.1, 0, 1.4));
   add(carbonW, cPos.x, cPos.z, 0.45, (p, t) => {
-    const P = 4.6, ph = ((t % P) + P) % P;
-    const L = window01(ph, 2.4, 4.3, 0.55);           // 0 = holding, 1 = lifted
-    const br = Math.sin(t * 1.9) * 0.5 + 0.5;
+    const P = 4, ph = ((t % P) + P) % P;
+    const L = window01(ph, 2.09, 3.74, 0.48);         // 0 = holding, 1 = lifted
+    const br = Math.sin(t * W12 * 4) * 0.5 + 0.5;
     const top = V3(-0.17, 0.8 - 0.14 * L, 0.2 - 0.08 * L);
     const low = V3(0.15 - 0.01 * L, 0.66 + 0.38 * L + 0.01 * br, 0.42 - 0.06 * L);
     orientStick(shovel, top, low.clone().sub(top), V3(-0.2, 1, 0.1));
@@ -316,7 +318,7 @@ export function build(ctx) {
     p.head.rotation.set(-0.42 - 0.18 * L, 0.1, 0.05);
     p.rig.position.y = 0.012 * L;
     p.legL.rotation.x = -0.1; p.legR.rotation.x = 0.12;
-    shovel.userData.grains.forEach((g, i) => { g.position.z = 0.06 + (i % 2) * 0.012 + 0.012 * L * Math.sin(t * 9 + i); });
+    shovel.userData.grains.forEach((g, i) => { g.position.z = 0.06 + (i % 2) * 0.012 + 0.012 * L * Math.sin(t * W12 * 17 + i); });
     return () => { reach(p.aR, wp(shovel, 0, -0.02, 0), POLE_R); reach(p.aL, wp(shovel, 0, -0.38, 0), POLE_L); };
   });
 
@@ -325,14 +327,14 @@ export function build(ctx) {
   const operator = makeWorker({ hat: 'white', skin: '#D9A27A' });
   const tablet = makeTablet(); operator.parts.torso.add(tablet); operator.parts.tool = tablet;
   add(operator, opPos.x, opPos.z, headingTo(opPos, cab), (p, t) => {
-    const P = 7.5, ph = ((t % P) + P) % P;
-    const up = window01(ph, 4.6, 6.6, 0.45);           // glance up at the cabinet
-    const tapP = (t % 1.7) / 1.7, tap = Math.max(0, Math.sin(Math.min(1, tapP / 0.22) * Math.PI)) * (1 - up);
+    const P = 6, ph = ((t % P) + P) % P;
+    const up = window01(ph, 3.68, 5.28, 0.36);         // glance up at the cabinet
+    const tapP = (t % 1.5) / 1.5, tap = Math.max(0, Math.sin(Math.min(1, tapP / 0.22) * Math.PI)) * (1 - up);
     p.torso.rotation.set(0.06, 0, 0);
     tablet.position.set(0.02, 0.28, 0.26); tablet.rotation.set(-0.75 + 0.15 * up, 0.0, -0.05);
-    p.head.rotation.set(0.2 - 0.34 * up + 0.04 * Math.sin(t * 2.6) * (1 - up), 0.1 * up, 0);
+    p.head.rotation.set(0.2 - 0.34 * up + 0.04 * Math.sin(t * W12 * 5) * (1 - up), 0.1 * up, 0);
     p.legL.rotation.x = 0.0; p.legR.rotation.x = 0.06;
-    const sx = -0.04 + 0.05 * Math.sin(Math.floor(t / 1.7) * 2.1);
+    const sx = -0.04 + 0.05 * Math.sin(Math.floor(t / 1.5) * TAU * 3 / 8); // 8 taps per 12 s
     return () => { reach(p.aL, wp(tablet, 0.15, 0.0, 0.04), POLE_LF); reach(p.aR, wp(tablet, sx, 0.06 + 0.06 * (1 - tap) + 0.05 * up, 0.0), POLE_RF); };
   });
 
@@ -342,17 +344,17 @@ export function build(ctx) {
   const pen = makePen(); supervisor.parts.handR.add(pen); pen.rotation.set(0.5, 0, 0.3); pen.position.set(0, -0.02, 0.04);
   const sPos = pt('truck', 4.6, 4.4).add(V3(-1.2, 0, -1.0));
   add(supervisor, sPos.x, sPos.z, 0.55, (p, t) => {
-    const P = 6.8, ph = ((t % P) + P) % P;
-    const look = window01(ph, 4.2, 6.2, 0.5);
+    const P = 6, ph = ((t % P) + P) % P;
+    const look = window01(ph, 3.7, 5.47, 0.44);
     const write = 1 - look;
     p.torso.rotation.set(0.05, 0.1 * look, 0);
     board.position.set(0.06, 0.25, 0.26); board.rotation.set(-0.55, 0.15, 0.08);
-    p.head.rotation.set(0.14 * write - 0.08 * look, -0.75 * look + 0.04 * Math.sin(t * 3) * write, 0.06 * look);
+    p.head.rotation.set(0.14 * write - 0.08 * look, -0.75 * look + 0.04 * Math.sin(t * W12 * 6) * write, 0.06 * look);
     p.legL.rotation.x = -0.05; p.legR.rotation.x = 0.07;
-    const wx = 0.05 * Math.sin(t * 7.5) + 0.03 * ((t * 0.6) % 1), wy = 0.06 - 0.03 * Math.floor((t * 0.6) % 4);
+    const wx = 0.05 * Math.sin(t * W12 * 14) + 0.03 * ((t * 2 / 3) % 1), wy = 0.06 - 0.03 * Math.floor((t * 2 / 3) % 4);
     return () => {
       reach(p.aL, wp(board, 0.12, -0.09, -0.03), POLE_LF);
-      reach(p.aR, wp(board, wx * write - 0.02 - 0.08 * look, wy * write - 0.12 * look, 0.1 + 0.05 * look + 0.012 * Math.abs(Math.sin(t * 15)) * write), POLE_RF);
+      reach(p.aR, wp(board, wx * write - 0.02 - 0.08 * look, wy * write - 0.12 * look, 0.1 + 0.05 * look + 0.012 * Math.abs(Math.sin(t * W12 * 28.5)) * write), POLE_RF);
     };
   });
 
@@ -367,11 +369,11 @@ export function build(ctx) {
       ctx.drop(p.root, ctx.intro01(d0, dur, t), 0, 3);
       const e = reduce ? 1 : (t - d0 - dur) / 0.42;
       const sq = e > 0 && e < 1 ? Math.sin(e * Math.PI) * 0.16 * (1 - e) : 0;
-      const breathe = 1 + 0.012 * Math.sin(tt * 2.1 + i);
+      const breathe = 1 + 0.012 * Math.sin(tt * W12 * 4 + i);
       p.rig.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
       p.torso.scale.set(1, breathe, 1);
-      // blink every ~3.6 s
-      const bl = ((tt + c.blinkOff) % 3.6) < 0.12 ? 0.12 : 1;
+      // blink every 4 s
+      const bl = ((tt + c.blinkOff) % 4) < 0.12 ? 0.12 : 1;
       p.eyes.forEach(g => { g.scale.y = bl; });
     });
     rootG.updateMatrixWorld(true);
