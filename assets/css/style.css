@@ -1415,3 +1415,19 @@ html.is-leaving body::after{content:"";position:fixed;left:0;top:0;right:0;heigh
   .nav,.nav a,.mt-l span::before,.mt-l span::after{transition:none!important}
   html.is-leaving body::after{animation:none;transform:scaleX(.6)}
 }
+/* LinkedIn floating button, home page only (owner, 2027-01-01). Bottom-right; on phones it sits above the call bar.
+   LinkedIn blue with the white "in" mark, as LinkedIn's brand rules ask. Slides in after the hero has settled. */
+.li-fab{position:fixed;right:24px;bottom:24px;z-index:54;display:flex;align-items:center;gap:0;height:52px;min-width:52px;padding:0 14px;border-radius:999px;
+  background:#0A66C2;color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(10,102,194,.32),0 2px 6px rgba(0,0,0,.12);
+  transition:transform .16s cubic-bezier(.2,.7,.2,1),box-shadow .16s,background-color .16s,gap .25s cubic-bezier(.2,.7,.2,1)}
+.li-fab svg{width:24px;height:24px;fill:#fff;flex:none}
+.li-fab-t{max-width:0;overflow:hidden;white-space:nowrap;font:600 14px/1 "DM Sans",system-ui,sans-serif;opacity:0;transition:max-width .3s cubic-bezier(.2,.7,.2,1),opacity .2s}
+@media(hover:hover){.li-fab:hover{background:#004182;gap:8px;box-shadow:0 14px 32px rgba(10,102,194,.38)}.li-fab:hover .li-fab-t{max-width:90px;opacity:1}}
+.li-fab:active{transform:scale(.92)!important;transition-duration:.07s}
+.li-fab:focus-visible{outline:3px solid #FFC53D;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.li-fab{animation:li-in .5s cubic-bezier(.2,.8,.2,1) 1.2s both}}
+@keyframes li-in{from{opacity:0;transform:translateY(16px) scale(.9)}}
+@media(max-width:860px){.li-fab{right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));height:48px;min-width:48px;padding:0 12px}.li-fab svg{width:22px;height:22px}}
+html.hx-poster .li-fab{display:none!important}
+/* LinkedIn button waits until the cookie notice is dismissed (they share the bottom edge on phones) */
+@media(max-width:860px){body:has(#consent:not([hidden])) .li-fab{opacity:0;visibility:hidden;pointer-events:none}}

@@ -20,7 +20,7 @@
   }
 
   // ---- Event tracking ----
-  var map = { call: ['click_call', 'Contact'], whatsapp: ['click_whatsapp', 'Contact'], email: ['click_email', 'Contact'], catalogue: ['download_catalogue', 'Lead'] };
+  var map = { linkedin: ['click_linkedin', 'Contact'], call: ['click_call', 'Contact'], whatsapp: ['click_whatsapp', 'Contact'], email: ['click_email', 'Contact'], catalogue: ['download_catalogue', 'Lead'] };
   function track(name, fb) {
     dl.push({ event: name });
     if (C.ga4Id && !C.gtmId) gtag('event', name);
